@@ -1,48 +1,56 @@
-import aboutImage1 from "@assets/1000330121_1755662856120.jpg";
-import aboutImage2 from "@assets/1000330145_1755662856120.jpg";
+import aboutImage1 from "@assets/1000318829_1755663069066.jpg";
+import aboutImage2 from "@assets/1000320010_1755663069064.jpg";
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-20 bg-gray-50">
+    <section id="about" className="py-20 bg-marble-white">
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-4" data-testid="about-title">
-              About <span className="text-gold-500">YGR Function Hall</span>
+            <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-4 text-deep-navy" data-testid="about-title">
+              About <span className="text-champagne">YGR Function Hall</span>
             </h2>
-            <div className="w-24 h-1 bg-gold-500 mx-auto mb-6"></div>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto" data-testid="about-subtitle">
-              Creating unforgettable experiences for life's most precious moments
+            <div className="w-32 h-1 bg-champagne mx-auto mb-6"></div>
+            <p className="text-xl text-navy-light max-w-4xl mx-auto leading-relaxed" data-testid="about-subtitle">
+              Coimbatore's most prestigious event venue, where five-star luxury meets authentic hospitality
             </p>
           </div>
           
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h3 className="text-2xl font-playfair font-semibold mb-6" data-testid="about-story-title">
-                Our Story
+              <h3 className="text-3xl font-playfair font-semibold mb-6 text-deep-navy" data-testid="about-story-title">
+                Premier Event Destination
               </h3>
-              <p className="text-gray-600 mb-4 leading-relaxed" data-testid="about-story-p1">
-                YGR Function Hall stands as a testament to elegance and celebration in the heart of Coimbatore. 
-                Since our inception, we have been dedicated to providing a sophisticated venue where families 
-                and businesses can host their most important events with style and grace.
+              <p className="text-navy-light mb-6 leading-relaxed text-lg" data-testid="about-story-p1">
+                YGR Function Hall represents the pinnacle of luxury event hosting in Coimbatore. Our magnificent venue 
+                combines traditional Tamil hospitality with contemporary five-star amenities, creating an unparalleled 
+                setting for life's most significant celebrations.
               </p>
-              <p className="text-gray-600 mb-6 leading-relaxed" data-testid="about-story-p2">
-                Our mission is simple: to create memorable experiences that exceed expectations. From intimate 
-                gatherings to grand celebrations, every event at YGR is crafted with attention to detail and 
-                a commitment to excellence that sets us apart.
+              <p className="text-navy-light mb-6 leading-relaxed text-lg" data-testid="about-story-p2">
+                From intimate engagement ceremonies to grand wedding receptions, cultural festivals to corporate galas, 
+                we curate each event with meticulous attention to detail. Our team of hospitality professionals ensures 
+                every moment is perfectly orchestrated to exceed your highest expectations.
               </p>
-              <div className="flex items-center space-x-4">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-gold-500" data-testid="stat-years">10+</div>
-                  <div className="text-sm text-gray-600">Years of Service</div>
+              <p className="text-navy-light mb-8 leading-relaxed text-lg" data-testid="about-story-p3">
+                Experience the difference that true luxury makes. At YGR Function Hall, your celebration becomes 
+                a masterpiece of elegance, sophistication, and unforgettable memories.
+              </p>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div className="text-center p-4 bg-cream rounded-lg premium-shadow">
+                  <div className="text-4xl font-bold text-champagne mb-2" data-testid="stat-years">15+</div>
+                  <div className="text-sm text-navy-light font-medium">Years Excellence</div>
                 </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-gold-500" data-testid="stat-events">1000+</div>
-                  <div className="text-sm text-gray-600">Events Hosted</div>
+                <div className="text-center p-4 bg-cream rounded-lg premium-shadow">
+                  <div className="text-4xl font-bold text-champagne mb-2" data-testid="stat-events">2500+</div>
+                  <div className="text-sm text-navy-light font-medium">Premium Events</div>
                 </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-gold-500" data-testid="stat-satisfaction">95%</div>
-                  <div className="text-sm text-gray-600">Happy Clients</div>
+                <div className="text-center p-4 bg-cream rounded-lg premium-shadow">
+                  <div className="text-4xl font-bold text-champagne mb-2" data-testid="stat-satisfaction">98%</div>
+                  <div className="text-sm text-navy-light font-medium">Client Satisfaction</div>
+                </div>
+                <div className="text-center p-4 bg-cream rounded-lg premium-shadow">
+                  <div className="text-4xl font-bold text-champagne mb-2" data-testid="stat-capacity">500+</div>
+                  <div className="text-sm text-navy-light font-medium">Guest Capacity</div>
                 </div>
               </div>
             </div>

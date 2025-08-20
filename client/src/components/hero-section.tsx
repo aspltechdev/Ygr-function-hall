@@ -1,5 +1,5 @@
 import { Calendar, Search, ChevronDown } from "lucide-react";
-import heroImage from "@assets/1000330152_1755662856121.jpg";
+import heroImage from "@assets/1000330282_1755663069069.jpg";
 
 export default function HeroSection() {
   const scrollToSection = (sectionId: string) => {
@@ -25,29 +25,31 @@ export default function HeroSection() {
       <div className="relative z-10 flex items-center justify-center h-full text-white text-center px-4">
         <div className="max-w-4xl">
           <h1 className="text-4xl md:text-6xl font-playfair font-bold mb-6 leading-tight" data-testid="hero-title">
-            Celebrate Your <span className="text-gold-400">Precious Moments</span> at YGR
+            <span className="text-champagne">YGR Function Hall</span>
+            <br />
+            <span className="text-2xl md:text-4xl">Coimbatore's Premier Event Venue</span>
           </h1>
           <p className="text-xl md:text-2xl mb-8 font-light" data-testid="hero-subtitle">
-            Where every occasion becomes an unforgettable memory
+            Experience five-star luxury for weddings, engagements, cultural celebrations, and corporate events
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button 
               onClick={() => scrollToSection('booking')}
-              className="bg-gold-500 hover:bg-gold-600 text-black px-8 py-3 rounded-lg font-semibold transition-colors duration-300 flex items-center justify-center"
+              className="bg-champagne hover:bg-champagne-dark text-deep-navy px-10 py-4 rounded-lg font-semibold transition-colors duration-300 flex items-center justify-center premium-shadow"
               data-testid="button-book-now"
             >
               <Calendar className="w-5 h-5 mr-2" />
-              Book Now
+              Reserve Your Event
             </button>
             
             <button 
               onClick={() => scrollToSection('booking')}
-              className="border-2 border-gold-500 text-gold-400 hover:bg-gold-500 hover:text-black px-8 py-3 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center"
+              className="border-2 border-champagne text-champagne hover:bg-champagne hover:text-deep-navy px-10 py-4 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center"
               data-testid="button-check-availability"
             >
               <Search className="w-5 h-5 mr-2" />
-              Check Availability
+              Venue Tour
             </button>
             
             <a 

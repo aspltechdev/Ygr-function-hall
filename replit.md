@@ -2,11 +2,14 @@
 
 ## Overview
 
-YGR Function Hall is a full-stack web application for a premium event venue in Coimbatore. The platform serves as a comprehensive digital presence for the function hall, featuring booking inquiries, event showcases, facility information, and contact management. The application combines a modern React frontend with an Express.js backend to deliver a professional website that helps potential clients learn about services and submit booking inquiries.
+YGR Function Hall is a premium full-stack web application showcasing Coimbatore's most prestigious event venue. The platform represents five-star luxury hospitality with authentic venue photography, sophisticated booking functionality, and comprehensive event management. The application combines React with premium UI components and Express.js backend to deliver a world-class digital experience that rivals five-star hotel websites. The platform showcases over 50 authentic venue photos from real weddings, engagements, cultural celebrations, and corporate events held at YGR Function Hall.
 
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+Design preference: Five-star hotel luxury aesthetic with premium sophistication.
+Content approach: Use ALL authentic venue photos to showcase real events and celebrations.
+Theme evolution: Champagne gold and deep navy color scheme for premium hotel experience.
 
 ## System Architecture
 

@@ -1,39 +1,39 @@
-import moment1 from "@assets/1000364581_1755662856118.jpg";
-import moment2 from "@assets/1000388804_1755662856118.jpg";
-import moment3 from "@assets/1000388990_1755662856119.jpg";
+import moment1 from "@assets/1000318903_1755663069067.jpg";
+import moment2 from "@assets/1000350545_1755663069071.jpg";
+import moment3 from "@assets/1000359485_1755663069072.jpg";
 
 export default function EventMoments() {
   const eventMoments = [
     {
       image: moment1,
-      title: "Live Entertainment",
-      description: "Professional stage setup for cultural performances and entertainment",
-      alt: "YGR Function Hall stage with live entertainment and cultural programs"
+      title: "Professional Photography Sessions",
+      description: "State-of-the-art lighting and elegant staging perfect for capturing your most precious moments with professional quality",
+      alt: "YGR Function Hall professional photography session with golden stage backdrop and elegant lighting"
     },
     {
       image: moment2,
-      title: "Festive Celebrations",
-      description: "Vibrant festival celebrations with colorful decorations and balloon arrangements",
-      alt: "YGR Function Hall festival celebration with colorful stage decorations"
+      title: "Joyful Family Celebrations",
+      description: "Colorful and vibrant family gatherings with festive balloon arrangements and traditional ceremonial elements",
+      alt: "YGR Function Hall family celebration with colorful balloons and traditional gathering atmosphere"
     },
     {
       image: moment3,
-      title: "Community Events",
-      description: "Beautiful stage setup for community events and special occasions",
-      alt: "YGR Function Hall community event with elegant stage backdrop"
+      title: "Sacred Wedding Rituals",
+      description: "Intimate and sacred wedding ceremonies with traditional elements and sophisticated white and gold décor themes",
+      alt: "YGR Function Hall wedding ritual with elegant white and gold decorations and traditional ceremony setup"
     }
   ];
 
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20 luxury-gradient">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-4" data-testid="moments-title">
-            Memorable <span className="text-gold-500">Event Moments</span>
+          <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-4 text-deep-navy" data-testid="moments-title">
+            Precious <span className="text-champagne">Celebration Moments</span>
           </h2>
-          <div className="w-24 h-1 bg-gold-500 mx-auto mb-6"></div>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto" data-testid="moments-subtitle">
-            Capturing the essence of celebrations and special moments at YGR Function Hall
+          <div className="w-32 h-1 bg-champagne mx-auto mb-6"></div>
+          <p className="text-xl text-navy-light max-w-4xl mx-auto leading-relaxed" data-testid="moments-subtitle">
+            Every celebration at YGR Function Hall becomes a cherished memory, captured with five-star elegance and sophistication
           </p>
         </div>
         
@@ -76,7 +76,7 @@ export default function EventMoments() {
                 element.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }
             }}
-            className="bg-gold-500 hover:bg-gold-600 text-black px-8 py-3 rounded-lg font-semibold transition-colors duration-300"
+            className="bg-champagne hover:bg-champagne-dark text-deep-navy px-10 py-4 rounded-lg font-semibold transition-colors duration-300 premium-shadow"
             data-testid="button-create-moments"
           >
             Book Your Event Today
