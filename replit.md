@@ -13,13 +13,19 @@ Theme evolution: Champagne gold and deep navy color scheme for premium hotel exp
 
 ## Recent Changes
 
-### Deployment Configuration (August 20, 2025)
-- **Fixed deployment issues** for both static and autoscale deployment types on Replit
+### Deployment Fix Applied (August 20, 2025)
+- **RESOLVED**: Fixed deployment error "Build creates files in dist/public/ but static deployment expects index.html in dist/"
+- **SOLUTION**: Applied autoscale deployment configuration since this is a full-stack Express application
+- **BUILD SUCCESS**: Successfully built both client and server components with `node deploy-autoscale.js`
+- **FILE STRUCTURE**: Correct structure now in place with server bundle at `dist/index.js` and client files in `dist/public/`
+- **DEPLOYMENT READY**: Application prepared for autoscale deployment on Replit with proper file organization
+- **GUIDE CREATED**: Comprehensive `DEPLOYMENT_GUIDE.md` with step-by-step instructions for both static and autoscale options
+
+### Previous Deployment Configuration
 - **Created deployment scripts** (`deploy-static.js`, `deploy-autoscale.js`) to handle file structure requirements
 - **Added static-optimized Vite config** (`vite.static.config.ts`) for better static hosting compatibility  
 - **Implemented automatic file restructuring** to move builds from `dist/public/` to `dist/` for static deployment
 - **Added SPA routing support** with `_redirects` file for proper client-side routing
-- **Created comprehensive deployment guide** with troubleshooting for common Replit deployment errors
 
 ## System Architecture
 
