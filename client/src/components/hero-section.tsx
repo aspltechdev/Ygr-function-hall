@@ -1,4 +1,5 @@
 import { Calendar, Search, ChevronDown } from "lucide-react";
+import heroImage from "@assets/1000330152_1755662531227.jpg";
 
 export default function HeroSection() {
   const scrollToSection = (sectionId: string) => {
@@ -14,7 +15,7 @@ export default function HeroSection() {
       <div 
         className="absolute inset-0 bg-cover bg-center bg-fixed"
         style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&h=1080')"
+          backgroundImage: `url(${heroImage})`
         }}
       >
         <div className="absolute inset-0 bg-black bg-opacity-60"></div>

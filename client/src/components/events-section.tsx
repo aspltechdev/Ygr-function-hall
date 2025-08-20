@@ -1,5 +1,8 @@
 import { Heart, GlassWater, Briefcase, Cake, Diamond, Palette } from "lucide-react";
 import { Check } from "lucide-react";
+import eventImage1 from "@assets/1000350540_1755662569386.jpg";
+import eventImage2 from "@assets/1000350544_1755662569387.jpg";
+import eventImage3 from "@assets/1000353115_1755662569387.jpg";
 
 export default function EventsSection() {
   const events = [

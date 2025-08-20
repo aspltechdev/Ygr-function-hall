@@ -2,6 +2,7 @@ import Navigation from "@/components/navigation";
 import HeroSection from "@/components/hero-section";
 import Highlights from "@/components/highlights";
 import AboutSection from "@/components/about-section";
+import VenueShowcase from "@/components/venue-showcase";
 import FacilitiesSection from "@/components/facilities-section";
 import GallerySection from "@/components/gallery-section";
 import EventsSection from "@/components/events-section";
@@ -18,6 +19,7 @@ export default function Home() {
       <HeroSection />
       <Highlights />
       <AboutSection />
+      <VenueShowcase />
       <FacilitiesSection />
       <GallerySection />
       <EventsSection />

@@ -1,34 +1,59 @@
+import image1 from "@assets/1000358627_1755662569393.jpg";
+import image2 from "@assets/1000359318_1755662569394.jpg";
+import image3 from "@assets/1000360583_1755662569390.jpg";
+import image4 from "@assets/1000364536_1755662569391.jpg";
+import image5 from "@assets/1000364537_1755662569391.jpg";
+import image6 from "@assets/1000364575_1755662569391.jpg";
+import image7 from "@assets/1000364605_1755662569392.jpg";
+import image8 from "@assets/1000388802_1755662569392.jpg";
+import image9 from "@assets/1000388973_1755662569393.jpg";
+
 export default function GallerySection() {
   const galleryItems = [
     {
-      image: "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=500&h=400",
+      image: image1,
       title: "Wedding Ceremonies",
-      alt: "Wedding ceremony"
+      alt: "YGR Function Hall wedding ceremony setup"
     },
     {
-      image: "https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=500&h=400",
-      title: "Corporate Events",
-      alt: "Corporate event"
+      image: image2,
+      title: "Engagement Celebrations",
+      alt: "YGR Function Hall engagement ceremony"
     },
     {
-      image: "https://images.unsplash.com/photo-1464207687429-7505649dae38?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=500&h=400",
+      image: image3,
       title: "Reception Parties",
-      alt: "Reception party"
+      alt: "YGR Function Hall reception party setup"
     },
     {
-      image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=500&h=400",
-      title: "Birthday Celebrations",
-      alt: "Birthday celebration"
-    },
-    {
-      image: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=500&h=400",
-      title: "Engagement Ceremonies",
-      alt: "Engagement ceremony"
-    },
-    {
-      image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=500&h=400",
+      image: image4,
       title: "Cultural Programs",
-      alt: "Cultural program"
+      alt: "YGR Function Hall cultural event"
+    },
+    {
+      image: image5,
+      title: "Birthday Celebrations",
+      alt: "YGR Function Hall birthday party"
+    },
+    {
+      image: image6,
+      title: "Corporate Events",
+      alt: "YGR Function Hall corporate gathering"
+    },
+    {
+      image: image7,
+      title: "Traditional Ceremonies",
+      alt: "YGR Function Hall traditional ceremony"
+    },
+    {
+      image: image8,
+      title: "Special Occasions",
+      alt: "YGR Function Hall special celebration"
+    },
+    {
+      image: image9,
+      title: "Grand Celebrations",
+      alt: "YGR Function Hall grand event setup"
     }
   ];
 

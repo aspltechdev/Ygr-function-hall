@@ -251,7 +251,8 @@ export default function BookingSection() {
                             rows={4}
                             className="bg-gray-800 border-gray-700 text-white focus:ring-gold-500 focus:border-gold-500"
                             data-testid="textarea-message"
-                            {...field} 
+                            {...field}
+                            value={field.value || ''}
                           />
                         </FormControl>
                         <FormMessage />

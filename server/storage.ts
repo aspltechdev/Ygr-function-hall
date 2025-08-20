@@ -39,6 +39,7 @@ export class MemStorage implements IStorage {
     const id = randomUUID();
     const inquiry: BookingInquiry = {
       ...insertInquiry,
+      message: insertInquiry.message || null,
       id,
       createdAt: new Date(),
     };
