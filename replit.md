@@ -11,6 +11,16 @@ Design preference: Five-star hotel luxury aesthetic with premium sophistication.
 Content approach: Use ALL authentic venue photos to showcase real events and celebrations.
 Theme evolution: Champagne gold and deep navy color scheme for premium hotel experience.
 
+## Recent Changes
+
+### Deployment Configuration (August 20, 2025)
+- **Fixed deployment issues** for both static and autoscale deployment types on Replit
+- **Created deployment scripts** (`deploy-static.js`, `deploy-autoscale.js`) to handle file structure requirements
+- **Added static-optimized Vite config** (`vite.static.config.ts`) for better static hosting compatibility  
+- **Implemented automatic file restructuring** to move builds from `dist/public/` to `dist/` for static deployment
+- **Added SPA routing support** with `_redirects` file for proper client-side routing
+- **Created comprehensive deployment guide** with troubleshooting for common Replit deployment errors
+
 ## System Architecture
 
 ### Frontend Architecture
@@ -30,6 +40,9 @@ The design system is built on shadcn/ui components, providing a cohesive set of 
 
 ### Build and Development Tools
 The project uses Vite for fast development and optimized production builds. TypeScript provides type safety across the entire stack with shared types between client and server. ESBuild handles server-side bundling for production deployments. The development environment includes hot module replacement and error overlays for improved developer experience.
+
+### Deployment Architecture
+The application supports dual deployment modes: static deployment for frontend-only hosting and autoscale deployment for full-stack functionality. Custom deployment scripts handle the file structure requirements automatically. The static deployment optimizes for SPA routing with redirect rules and proper asset organization. Build outputs are automatically restructured to meet platform requirements.
 
 ## External Dependencies
 
