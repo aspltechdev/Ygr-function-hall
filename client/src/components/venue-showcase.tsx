@@ -1,35 +1,35 @@
-import image1 from "@assets/1000353275_1755662569388.jpg";
-import image2 from "@assets/1000355155_1755662569388.jpg";
-import image3 from "@assets/1000355645_1755662569389.jpg";
-import image4 from "@assets/1000359317_1755662569389.jpg";
-import image5 from "@assets/1000359320_1755662569390.jpg";
+import image1 from "@assets/1000350538_1755662856113.jpg";
+import image2 from "@assets/1000350541_1755662856113.jpg";
+import image3 from "@assets/1000359257_1755662856116.jpg";
+import image4 from "@assets/1000359311_1755662856117.jpg";
+import image5 from "@assets/1000319909_1755662856119.jpg";
 
 export default function VenueShowcase() {
   const showcaseImages = [
     {
       image: image1,
-      title: "Elegant Hall Setup",
-      alt: "YGR Function Hall elegant setup with decorative lighting"
+      title: "Premium Hall Space",
+      alt: "YGR Function Hall spacious interior with guests"
     },
     {
       image: image2,
-      title: "Celebration Atmosphere",
-      alt: "YGR Function Hall celebration with guests enjoying"
+      title: "Grand Celebrations",
+      alt: "YGR Function Hall filled with celebration atmosphere"
     },
     {
       image: image3,
-      title: "Grand Interior",
-      alt: "YGR Function Hall grand interior design"
+      title: "Traditional Events",
+      alt: "YGR Function Hall hosting traditional ceremonies"
     },
     {
       image: image4,
-      title: "Event in Progress",
-      alt: "YGR Function Hall during a live event"
+      title: "Community Celebrations",
+      alt: "YGR Function Hall vibrant community events"
     },
     {
       image: image5,
-      title: "Perfect Ambiance",
-      alt: "YGR Function Hall perfect ambiance for celebrations"
+      title: "Evening Celebrations",
+      alt: "YGR Function Hall beautiful evening lighting atmosphere"
     }
   ];
 

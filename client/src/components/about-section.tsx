@@ -1,5 +1,5 @@
-import aboutImage1 from "@assets/1000330156_1755662569384.jpg";
-import aboutImage2 from "@assets/1000350507_1755662569385.jpg";
+import aboutImage1 from "@assets/1000330121_1755662856120.jpg";
+import aboutImage2 from "@assets/1000330145_1755662856120.jpg";
 
 export default function AboutSection() {
   return (

@@ -1,5 +1,5 @@
 import { Calendar, Search, ChevronDown } from "lucide-react";
-import heroImage from "@assets/1000330152_1755662531227.jpg";
+import heroImage from "@assets/1000330152_1755662856121.jpg";
 
 export default function HeroSection() {
   const scrollToSection = (sectionId: string) => {

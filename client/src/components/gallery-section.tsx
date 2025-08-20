@@ -1,59 +1,59 @@
-import image1 from "@assets/1000358627_1755662569393.jpg";
-import image2 from "@assets/1000359318_1755662569394.jpg";
-import image3 from "@assets/1000360583_1755662569390.jpg";
-import image4 from "@assets/1000364536_1755662569391.jpg";
-import image5 from "@assets/1000364537_1755662569391.jpg";
-import image6 from "@assets/1000364575_1755662569391.jpg";
-import image7 from "@assets/1000364605_1755662569392.jpg";
-import image8 from "@assets/1000388802_1755662569392.jpg";
-import image9 from "@assets/1000388973_1755662569393.jpg";
+import image1 from "@assets/1000329569_1755662856106.jpg";
+import image2 from "@assets/1000330117_1755662856107.jpg";
+import image3 from "@assets/1000330141_1755662856108.jpg";
+import image4 from "@assets/1000330287_1755662856109.jpg";
+import image5 from "@assets/1000332818_1755662856110.jpg";
+import image6 from "@assets/1000339790_1755662856111.jpg";
+import image7 from "@assets/1000350530_1755662856112.jpg";
+import image8 from "@assets/1000355646_1755662856114.jpg";
+import image9 from "@assets/1000358626_1755662856115.jpg";
 
 export default function GallerySection() {
   const galleryItems = [
     {
       image: image1,
-      title: "Wedding Ceremonies",
-      alt: "YGR Function Hall wedding ceremony setup"
+      title: "Engagement Ceremonies",
+      alt: "YGR Function Hall engagement ceremony with heart decoration"
     },
     {
       image: image2,
-      title: "Engagement Celebrations",
-      alt: "YGR Function Hall engagement ceremony"
+      title: "Cultural Programs",
+      alt: "YGR Function Hall hosting cultural and traditional events"
     },
     {
       image: image3,
-      title: "Reception Parties",
-      alt: "YGR Function Hall reception party setup"
+      title: "Traditional Ceremonies",
+      alt: "YGR Function Hall traditional ceremony with stage setup"
     },
     {
       image: image4,
-      title: "Cultural Programs",
-      alt: "YGR Function Hall cultural event"
+      title: "Wedding Celebrations",
+      alt: "YGR Function Hall wedding ceremony with family gathering"
     },
     {
       image: image5,
-      title: "Birthday Celebrations",
-      alt: "YGR Function Hall birthday party"
+      title: "Photography Sessions",
+      alt: "YGR Function Hall professional photography and videography"
     },
     {
       image: image6,
-      title: "Corporate Events",
-      alt: "YGR Function Hall corporate gathering"
+      title: "Stage Performances",
+      alt: "YGR Function Hall stage for cultural performances"
     },
     {
       image: image7,
-      title: "Traditional Ceremonies",
-      alt: "YGR Function Hall traditional ceremony"
+      title: "Community Gatherings",
+      alt: "YGR Function Hall community events and celebrations"
     },
     {
       image: image8,
-      title: "Special Occasions",
-      alt: "YGR Function Hall special celebration"
+      title: "Festival Celebrations",
+      alt: "YGR Function Hall festival celebrations with decorations"
     },
     {
       image: image9,
-      title: "Grand Celebrations",
-      alt: "YGR Function Hall grand event setup"
+      title: "Grand Events",
+      alt: "YGR Function Hall spacious seating arrangements"
     }
   ];
 
