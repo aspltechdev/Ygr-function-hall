@@ -56,15 +56,6 @@ export default function BookingSection() {
     createBookingInquiry.mutate(data);
   };
 
-  // Mock calendar data
-  const currentDate = new Date();
-  const daysInMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).getDate();
-  const firstDayOfWeek = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1).getDay();
-
-  const bookedDates = [3, 7, 10, 15, 22, 28]; // Mock booked dates
-  const availableDates = Array.from({ length: daysInMonth }, (_, i) => i + 1).filter(
-    date => !bookedDates.includes(date)
-  );
 
   return (
     <section id="booking" className="py-20 bg-black text-white">
@@ -322,52 +313,6 @@ export default function BookingSection() {
                 </div>
               </div>
               
-              {/* Availability Calendar Preview */}
-              <div className="bg-gray-900 rounded-2xl p-6">
-                <h4 className="text-lg font-playfair font-semibold mb-4 text-gold-400" data-testid="calendar-title">
-                  Check Availability
-                </h4>
-                <div className="text-sm text-gray-300 mb-4">Available dates this month:</div>
-                <div className="grid grid-cols-7 gap-1 text-center text-xs" data-testid="availability-calendar">
-                  {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
-                    <div key={day} className="p-2 text-gray-500">{day}</div>
-                  ))}
-                  
-                  {/* Empty cells for first week offset */}
-                  {Array.from({ length: firstDayOfWeek }, (_, i) => (
-                    <div key={`empty-${i}`} className="p-2"></div>
-                  ))}
-                  
-                  {/* Calendar dates */}
-                  {Array.from({ length: daysInMonth }, (_, i) => {
-                    const date = i + 1;
-                    const isBooked = bookedDates.includes(date);
-                    const isAvailable = !isBooked;
-                    
-                    return (
-                      <div 
-                        key={date}
-                        className={`p-2 rounded text-white cursor-pointer ${
-                          isAvailable 
-                            ? 'bg-green-600 hover:bg-green-700' 
-                            : 'bg-red-600'
-                        }`}
-                        data-testid={`calendar-date-${date}`}
-                      >
-                        {date}
-                      </div>
-                    );
-                  })}
-                </div>
-                <div className="flex justify-between text-xs mt-4 text-gray-400">
-                  <span data-testid="legend-available">
-                    <span className="inline-block w-3 h-3 bg-green-600 rounded mr-1"></span>Available
-                  </span>
-                  <span data-testid="legend-booked">
-                    <span className="inline-block w-3 h-3 bg-red-600 rounded mr-1"></span>Booked
-                  </span>
-                </div>
-              </div>
             </div>
           </div>
         </div>
