@@ -43,14 +43,6 @@ export default function HeroSection() {
               Reserve Your Event
             </button>
             
-            <button 
-              onClick={() => scrollToSection('booking')}
-              className="border-2 border-champagne text-champagne hover:bg-champagne hover:text-deep-navy px-10 py-4 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center"
-              data-testid="button-check-availability"
-            >
-              <Search className="w-5 h-5 mr-2" />
-              Venue Tour
-            </button>
             
             <a 
               href="https://wa.me/919787332953" 
