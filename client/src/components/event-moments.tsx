@@ -1,26 +1,18 @@
-import moment1 from "@assets/1000318903_1755663069067.jpg";
-import moment2 from "@assets/1000350545_1755663069071.jpg";
-import moment3 from "@assets/1000359485_1755663069072.jpg";
+// Converted to text-only cards - no images needed
 
 export default function EventMoments() {
   const eventMoments = [
     {
-      image: moment1,
       title: "Professional Photography Sessions",
-      description: "State-of-the-art lighting and elegant staging perfect for capturing your most precious moments with professional quality",
-      alt: "YGR Function Hall professional photography session with golden stage backdrop and elegant lighting"
+      description: "State-of-the-art lighting and elegant staging perfect for capturing your most precious moments with professional quality"
     },
     {
-      image: moment2,
       title: "Joyful Family Celebrations",
-      description: "Colorful and vibrant family gatherings with festive balloon arrangements and traditional ceremonial elements",
-      alt: "YGR Function Hall family celebration with colorful balloons and traditional gathering atmosphere"
+      description: "Colorful and vibrant family gatherings with festive balloon arrangements and traditional ceremonial elements"
     },
     {
-      image: moment3,
       title: "Sacred Wedding Rituals",
-      description: "Intimate and sacred wedding ceremonies with traditional elements and sophisticated white and gold décor themes",
-      alt: "YGR Function Hall wedding ritual with elegant white and gold decorations and traditional ceremony setup"
+      description: "Intimate and sacred wedding ceremonies with traditional elements and sophisticated white and gold décor themes"
     }
   ];
 
@@ -41,25 +33,15 @@ export default function EventMoments() {
           {eventMoments.map((moment, index) => (
             <div 
               key={index}
-              className="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300"
+              className="group bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 text-center"
               data-testid={`moment-${index}`}
             >
-              <div className="aspect-[4/3] overflow-hidden">
-                <img 
-                  src={moment.image} 
-                  alt={moment.alt}
-                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
-                />
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
-              <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                <h3 className="text-xl font-playfair font-semibold mb-2" data-testid={`moment-title-${index}`}>
-                  {moment.title}
-                </h3>
-                <p className="text-sm text-gray-200" data-testid={`moment-description-${index}`}>
-                  {moment.description}
-                </p>
-              </div>
+              <h3 className="text-xl font-playfair font-semibold mb-4 text-deep-navy" data-testid={`moment-title-${index}`}>
+                {moment.title}
+              </h3>
+              <p className="text-navy-light leading-relaxed" data-testid={`moment-description-${index}`}>
+                {moment.description}
+              </p>
             </div>
           ))}
         </div>

@@ -1,40 +1,26 @@
-import image1 from "@assets/1000318829_1755663069066.jpg";
-import image2 from "@assets/1000320010_1755663069064.jpg";
-import image3 from "@assets/1000330282_1755663069069.jpg";
-import image4 from "@assets/1000332805_1755663069070.jpg";
-import image5 from "@assets/1000359253_1755663069071.jpg";
+// Converted to text-only cards - no images needed
 
 export default function VenueShowcase() {
-  const showcaseImages = [
+  const showcaseCards = [
     {
-      image: image1,
       title: "Grand Banquet Hall",
-      description: "Our spacious main hall features soaring ceilings, natural lighting, and premium seating for up to 500 guests",
-      alt: "YGR Function Hall spacious banquet hall with elegant architectural details and premium seating"
+      description: "Our spacious main hall features soaring ceilings, natural lighting, and premium seating for up to 500 guests"
     },
     {
-      image: image2,
       title: "Elegant Stage Setup",
-      description: "Professional staging area with luxury golden drapes and state-of-the-art lighting for unforgettable ceremonies",
-      alt: "YGR Function Hall elegant stage with golden drapes and traditional ceremony setup"
+      description: "Professional staging area with luxury golden drapes and state-of-the-art lighting for unforgettable ceremonies"
     },
     {
-      image: image3,
       title: "Wedding Ceremony Space",
-      description: "Romantic ceremony arrangements with custom decorations and premium floral designs for your special day",
-      alt: "YGR Function Hall wedding ceremony with red and white decorative theme"
+      description: "Romantic ceremony arrangements with custom decorations and premium floral designs for your special day"
     },
     {
-      image: image4,
       title: "Cultural Celebration Venue",
-      description: "Vibrant setups for traditional festivals and cultural programs with authentic Tamil decorative elements",
-      alt: "YGR Function Hall cultural celebration with traditional guests and elegant ceremony setup"
+      description: "Vibrant setups for traditional festivals and cultural programs with authentic Tamil decorative elements"
     },
     {
-      image: image5,
       title: "Premium Red Carpet Events",
-      description: "Sophisticated red carpet entrance with elegant seating and professional staging for VIP celebrations",
-      alt: "YGR Function Hall premium red carpet ceremony with elegant seating arrangement"
+      description: "Sophisticated red carpet entrance with elegant seating and professional staging for VIP celebrations"
     }
   ];
 
@@ -51,51 +37,32 @@ export default function VenueShowcase() {
           </p>
         </div>
         
-        {/* Large featured image */}
+        {/* Large featured card */}
         <div className="mb-16">
-          <div className="relative rounded-2xl overflow-hidden premium-shadow">
-            <img 
-              src={showcaseImages[0].image} 
-              alt={showcaseImages[0].alt}
-              className="w-full h-96 md:h-[600px] object-cover"
-              data-testid="showcase-featured-image"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-deep-navy/80 via-transparent to-transparent"></div>
-            <div className="absolute bottom-0 left-0 right-0 p-8 md:p-12">
-              <h3 className="text-3xl md:text-4xl font-playfair font-bold mb-4 text-champagne" data-testid="featured-title">
-                {showcaseImages[0].title}
-              </h3>
-              <p className="text-lg md:text-xl text-cream-light max-w-3xl" data-testid="featured-description">
-                {showcaseImages[0].description}
-              </p>
-            </div>
+          <div className="bg-navy-light rounded-2xl p-8 md:p-12 premium-shadow text-center">
+            <h3 className="text-3xl md:text-4xl font-playfair font-bold mb-4 text-champagne" data-testid="featured-title">
+              {showcaseCards[0].title}
+            </h3>
+            <p className="text-lg md:text-xl text-cream-light max-w-3xl mx-auto" data-testid="featured-description">
+              {showcaseCards[0].description}
+            </p>
           </div>
         </div>
         
-        {/* Grid of other images */}
+        {/* Grid of other cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {showcaseImages.slice(1).map((item, index) => (
+          {showcaseCards.slice(1).map((item, index) => (
             <div 
               key={index + 1}
-              className="group relative overflow-hidden rounded-xl premium-shadow hover:scale-105 transition-all duration-500"
+              className="group bg-navy-light p-6 rounded-xl premium-shadow hover:scale-105 transition-all duration-500 text-center"
               data-testid={`showcase-item-${index + 1}`}
             >
-              <div className="aspect-[4/3] overflow-hidden">
-                <img 
-                  src={item.image} 
-                  alt={item.alt}
-                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
-                />
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-deep-navy/90 via-deep-navy/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <div className="absolute bottom-0 left-0 right-0 p-4 text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                <h4 className="text-lg font-playfair font-semibold mb-2 text-champagne" data-testid={`showcase-title-${index + 1}`}>
-                  {item.title}
-                </h4>
-                <p className="text-sm text-cream-light opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100" data-testid={`showcase-description-${index + 1}`}>
-                  {item.description}
-                </p>
-              </div>
+              <h4 className="text-lg font-playfair font-semibold mb-3 text-champagne" data-testid={`showcase-title-${index + 1}`}>
+                {item.title}
+              </h4>
+              <p className="text-sm text-cream-light" data-testid={`showcase-description-${index + 1}`}>
+                {item.description}
+              </p>
             </div>
           ))}
         </div>

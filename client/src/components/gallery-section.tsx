@@ -1,96 +1,58 @@
-import image1 from "@assets/1000320010_1755663069064.jpg";
-import image2 from "@assets/1000318829_1755663069066.jpg";
-import image3 from "@assets/1000318903_1755663069067.jpg";
-import image4 from "@assets/1000319910_1755663069068.jpg";
-import image5 from "@assets/1000330282_1755663069069.jpg";
-import image6 from "@assets/1000330286_1755663069070.jpg";
-import image7 from "@assets/1000332805_1755663069070.jpg";
-import image8 from "@assets/1000350545_1755663069071.jpg";
-import image9 from "@assets/1000359253_1755663069071.jpg";
-import image10 from "@assets/1000359485_1755663069072.jpg";
-import image11 from "@assets/1000360607_1755663069072.jpg";
-import image12 from "@assets/1000320001_1755663069073.jpg";
-import image13 from "@assets/1000320008_1755663069074.jpg";
+// Converted to text-only cards - no images needed
 
 export default function GallerySection() {
   const galleryItems = [
     {
-      image: image1,
       title: "Elegant Traditional Ceremonies",
-      description: "Experience the grandeur of traditional ceremonies with our premium stage setups and luxurious ambiance",
-      alt: "YGR Function Hall elegant traditional ceremony with golden drapes and premium lighting"
+      description: "Experience the grandeur of traditional ceremonies with our premium stage setups and luxurious ambiance"
     },
     {
-      image: image2,
       title: "Grand Banquet Space",
-      description: "Our spacious main hall accommodates large gatherings with sophisticated seating arrangements and natural lighting",
-      alt: "YGR Function Hall spacious banquet hall with premium seating and architectural columns"
+      description: "Our spacious main hall accommodates large gatherings with sophisticated seating arrangements and natural lighting"
     },
     {
-      image: image3,
       title: "Professional Event Photography",
-      description: "State-of-the-art lighting and staging perfect for capturing life's most precious moments",
-      alt: "YGR Function Hall professional photography setup with elegant golden stage backdrop"
+      description: "State-of-the-art lighting and staging perfect for capturing life's most precious moments"
     },
     {
-      image: image4,
       title: "Atmospheric Evening Events",
-      description: "Sophisticated lighting design creates the perfect ambiance for intimate evening celebrations",
-      alt: "YGR Function Hall evening event with premium ambient lighting and elegant atmosphere"
+      description: "Sophisticated lighting design creates the perfect ambiance for intimate evening celebrations"
     },
     {
-      image: image5,
       title: "Luxury Wedding Ceremonies",
-      description: "Exquisite wedding setups with custom decorations and premium floral arrangements",
-      alt: "YGR Function Hall luxury wedding ceremony with red and white theme decorations"
+      description: "Exquisite wedding setups with custom decorations and premium floral arrangements"
     },
     {
-      image: image6,
       title: "Intimate Engagement Celebrations",
-      description: "Perfect staging for engagement ceremonies with heart-themed decorations and romantic lighting",
-      alt: "YGR Function Hall engagement ceremony with romantic red heart decorations and elegant staging"
+      description: "Perfect staging for engagement ceremonies with heart-themed decorations and romantic lighting"
     },
     {
-      image: image7,
       title: "Cultural Festival Celebrations",
-      description: "Vibrant and colorful setups for traditional festivals and cultural programs with premium decorations",
-      alt: "YGR Function Hall cultural celebration with elegant guests and traditional ceremony setup"
+      description: "Vibrant and colorful setups for traditional festivals and cultural programs with premium decorations"
     },
     {
-      image: image8,
       title: "Family Celebration Gatherings",
-      description: "Joyful family celebrations with colorful balloon arrangements and festive decorations",
-      alt: "YGR Function Hall family celebration with colorful balloons and traditional attire gathering"
+      description: "Joyful family celebrations with colorful balloon arrangements and festive decorations"
     },
     {
-      image: image9,
       title: "Premium Ceremony Setup",
-      description: "Elegant red carpet entrance with sophisticated seating and professional staging arrangements",
-      alt: "YGR Function Hall premium ceremony with red carpet and elegant seating arrangement"
+      description: "Elegant red carpet entrance with sophisticated seating and professional staging arrangements"
     },
     {
-      image: image10,
       title: "Traditional Wedding Rituals",
-      description: "Sacred ceremony spaces with traditional elements and professional lighting for wedding rituals",
-      alt: "YGR Function Hall traditional wedding ritual with elegant white and gold theme decorations"
+      description: "Sacred ceremony spaces with traditional elements and professional lighting for wedding rituals"
     },
     {
-      image: image11,
       title: "Romantic Engagement Moments",
-      description: "Intimate engagement ceremonies with sophisticated red and gold floral arrangements",
-      alt: "YGR Function Hall romantic engagement ceremony with red floral arch and elegant staging"
+      description: "Intimate engagement ceremonies with sophisticated red and gold floral arrangements"
     },
     {
-      image: image12,
       title: "Grand Group Celebrations",
-      description: "Perfect for large group celebrations and community events with spacious staging area",
-      alt: "YGR Function Hall large group celebration with golden stage backdrop and community gathering"
+      description: "Perfect for large group celebrations and community events with spacious staging area"
     },
     {
-      image: image13,
       title: "Contemporary Event Spaces",
-      description: "Modern and versatile event space perfect for contemporary celebrations and gatherings",
-      alt: "YGR Function Hall contemporary event space with modern staging and elegant group gathering"
+      description: "Modern and versatile event space perfect for contemporary celebrations and gatherings"
     }
   ];
 
@@ -113,25 +75,15 @@ export default function GallerySection() {
           {galleryItems.map((item, index) => (
             <div 
               key={index}
-              className="group relative overflow-hidden rounded-xl premium-shadow hover:scale-105 transition-all duration-500 bg-marble-white"
+              className="group p-6 rounded-xl premium-shadow hover:scale-105 transition-all duration-500 bg-marble-white text-center"
               data-testid={`gallery-item-${index}`}
             >
-              <div className="aspect-[4/3] overflow-hidden">
-                <img 
-                  src={item.image} 
-                  alt={item.alt}
-                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
-                />
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-deep-navy/90 via-deep-navy/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <div className="absolute bottom-0 left-0 right-0 p-6 text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                <h3 className="text-lg font-playfair font-semibold mb-2" data-testid={`gallery-title-${index}`}>
-                  {item.title}
-                </h3>
-                <p className="text-sm text-cream-light opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100" data-testid={`gallery-description-${index}`}>
-                  {item.description}
-                </p>
-              </div>
+              <h3 className="text-lg font-playfair font-semibold mb-3 text-deep-navy" data-testid={`gallery-title-${index}`}>
+                {item.title}
+              </h3>
+              <p className="text-navy-light leading-relaxed" data-testid={`gallery-description-${index}`}>
+                {item.description}
+              </p>
             </div>
           ))}
         </div>
