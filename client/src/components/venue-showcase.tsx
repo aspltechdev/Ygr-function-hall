@@ -1,26 +1,40 @@
-// Converted to text-only cards - no images needed
+import image1 from "@assets/1000318829_1755663069066.jpg";
+import image2 from "@assets/1000320010_1755663069064.jpg";
+import image3 from "@assets/1000330282_1755663069069.jpg";
+import image4 from "@assets/1000332805_1755663069070.jpg";
+import image5 from "@assets/1000359253_1755663069071.jpg";
 
 export default function VenueShowcase() {
   const showcaseCards = [
     {
+      image: image1,
       title: "Grand Banquet Hall",
-      description: "Our spacious main hall features soaring ceilings, natural lighting, and premium seating for up to 500 guests"
+      description: "Our spacious main hall features soaring ceilings, natural lighting, and premium seating for up to 500 guests",
+      alt: "YGR Function Hall spacious banquet hall with elegant architectural details and premium seating"
     },
     {
+      image: image2,
       title: "Elegant Stage Setup",
-      description: "Professional staging area with luxury golden drapes and state-of-the-art lighting for unforgettable ceremonies"
+      description: "Professional staging area with luxury golden drapes and state-of-the-art lighting for unforgettable ceremonies",
+      alt: "YGR Function Hall elegant stage with golden drapes and traditional ceremony setup"
     },
     {
+      image: image3,
       title: "Wedding Ceremony Space",
-      description: "Romantic ceremony arrangements with custom decorations and premium floral designs for your special day"
+      description: "Romantic ceremony arrangements with custom decorations and premium floral designs for your special day",
+      alt: "YGR Function Hall wedding ceremony with red and white decorative theme"
     },
     {
+      image: image4,
       title: "Cultural Celebration Venue",
-      description: "Vibrant setups for traditional festivals and cultural programs with authentic Tamil decorative elements"
+      description: "Vibrant setups for traditional festivals and cultural programs with authentic Tamil decorative elements",
+      alt: "YGR Function Hall cultural celebration with traditional guests and elegant ceremony setup"
     },
     {
+      image: image5,
       title: "Premium Red Carpet Events",
-      description: "Sophisticated red carpet entrance with elegant seating and professional staging for VIP celebrations"
+      description: "Sophisticated red carpet entrance with elegant seating and professional staging for VIP celebrations",
+      alt: "YGR Function Hall premium red carpet ceremony with elegant seating arrangement"
     }
   ];
 
@@ -39,13 +53,21 @@ export default function VenueShowcase() {
         
         {/* Large featured card */}
         <div className="mb-16">
-          <div className="bg-navy-light rounded-2xl p-8 md:p-12 premium-shadow text-center">
-            <h3 className="text-3xl md:text-4xl font-playfair font-bold mb-4 text-champagne" data-testid="featured-title">
-              {showcaseCards[0].title}
-            </h3>
-            <p className="text-lg md:text-xl text-cream-light max-w-3xl mx-auto" data-testid="featured-description">
-              {showcaseCards[0].description}
-            </p>
+          <div className="bg-white rounded-2xl premium-shadow overflow-hidden">
+            <img 
+              src={showcaseCards[0].image} 
+              alt={showcaseCards[0].alt}
+              className="w-full h-64 md:h-80 object-cover"
+              data-testid="showcase-featured-image"
+            />
+            <div className="p-8 md:p-12 text-center">
+              <h3 className="text-3xl md:text-4xl font-playfair font-bold mb-4 text-deep-navy" data-testid="featured-title">
+                {showcaseCards[0].title}
+              </h3>
+              <p className="text-lg md:text-xl text-navy-light max-w-3xl mx-auto" data-testid="featured-description">
+                {showcaseCards[0].description}
+              </p>
+            </div>
           </div>
         </div>
         
@@ -54,15 +76,22 @@ export default function VenueShowcase() {
           {showcaseCards.slice(1).map((item, index) => (
             <div 
               key={index + 1}
-              className="group bg-navy-light p-6 rounded-xl premium-shadow hover:scale-105 transition-all duration-500 text-center"
+              className="group bg-white rounded-xl premium-shadow hover:scale-105 transition-all duration-500 overflow-hidden"
               data-testid={`showcase-item-${index + 1}`}
             >
-              <h4 className="text-lg font-playfair font-semibold mb-3 text-champagne" data-testid={`showcase-title-${index + 1}`}>
-                {item.title}
-              </h4>
-              <p className="text-sm text-cream-light" data-testid={`showcase-description-${index + 1}`}>
-                {item.description}
-              </p>
+              <img 
+                src={item.image} 
+                alt={item.alt}
+                className="w-full h-48 object-cover"
+              />
+              <div className="p-6 text-center">
+                <h4 className="text-lg font-playfair font-semibold mb-3 text-deep-navy" data-testid={`showcase-title-${index + 1}`}>
+                  {item.title}
+                </h4>
+                <p className="text-sm text-navy-light" data-testid={`showcase-description-${index + 1}`}>
+                  {item.description}
+                </p>
+              </div>
             </div>
           ))}
         </div>
