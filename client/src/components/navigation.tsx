@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
-import logoImage from "@assets/generated_images/YGR_Function_Hall_logo_7d94bba2.png";
+import logoImage from "@assets/generated_images/Transparent_YGR_Function_Hall_logo_9a6d6365.png";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
