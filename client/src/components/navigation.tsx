@@ -55,9 +55,6 @@ export default function Navigation() {
           <Link href="/catering-services" className={getNavItemClass("/catering-services")} data-testid="nav-catering">
             YGR Caterings
           </Link>
-          <button onClick={() => scrollToSection('pricing')} className="hover:text-gold-400 transition-colors" data-testid="nav-pricing">
-            Pricing
-          </button>
           <button onClick={() => scrollToSection('contact')} className="hover:text-gold-400 transition-colors" data-testid="nav-contact">
             Contact
           </button>
@@ -96,9 +93,6 @@ export default function Navigation() {
             <Link href="/catering-services" className={`block py-2 w-full text-left ${getNavItemClass("/catering-services")}`} data-testid="mobile-nav-catering" onClick={() => setIsMenuOpen(false)}>
               YGR Caterings
             </Link>
-            <button onClick={() => scrollToSection('pricing')} className="block py-2 hover:text-gold-400 transition-colors w-full text-left" data-testid="mobile-nav-pricing">
-              Pricing
-            </button>
             <button onClick={() => scrollToSection('contact')} className="block py-2 hover:text-gold-400 transition-colors w-full text-left" data-testid="mobile-nav-contact">
               Contact
             </button>
