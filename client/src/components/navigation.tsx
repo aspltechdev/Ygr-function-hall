@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
+import { Link } from "wouter";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -35,6 +36,9 @@ export default function Navigation() {
           <button onClick={() => scrollToSection('events')} className="hover:text-gold-400 transition-colors" data-testid="nav-events">
             Events
           </button>
+          <Link href="/catering-services" className="hover:text-gold-400 transition-colors" data-testid="nav-catering">
+            YGR Caterings
+          </Link>
           <button onClick={() => scrollToSection('pricing')} className="hover:text-gold-400 transition-colors" data-testid="nav-pricing">
             Pricing
           </button>
@@ -73,6 +77,9 @@ export default function Navigation() {
             <button onClick={() => scrollToSection('events')} className="block py-2 hover:text-gold-400 transition-colors w-full text-left" data-testid="mobile-nav-events">
               Events
             </button>
+            <Link href="/catering-services" className="block py-2 hover:text-gold-400 transition-colors w-full text-left" data-testid="mobile-nav-catering">
+              YGR Caterings
+            </Link>
             <button onClick={() => scrollToSection('pricing')} className="block py-2 hover:text-gold-400 transition-colors w-full text-left" data-testid="mobile-nav-pricing">
               Pricing
             </button>
