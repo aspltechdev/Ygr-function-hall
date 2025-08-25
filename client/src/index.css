@@ -50,6 +50,7 @@
   
   --font-playfair: 'Playfair Display', serif;
   --font-poppins: 'Poppins', sans-serif;
+  --font-cinzel: 'Cinzel', serif;
 }
 
 .dark {
@@ -98,6 +99,9 @@
   }
   .font-poppins {
     font-family: var(--font-poppins);
+  }
+  .font-cinzel {
+    font-family: var(--font-cinzel);
   }
   
   /* Premium Hotel Color Classes */
