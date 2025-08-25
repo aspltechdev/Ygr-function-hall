@@ -1,4 +1,4 @@
-import logoImage from "@assets/generated_images/Transparent_YGR_Function_Hall_logo_9a6d6365.png";
+import logoImage from "@assets/generated_images/Transparent_gold_YGR_logo_3f9803f4.png";
 
 export default function Footer() {
   const scrollToSection = (sectionId: string) => {
@@ -17,7 +17,7 @@ export default function Footer() {
               <img 
                 src={logoImage} 
                 alt="YGR Function Hall Logo" 
-                className="h-16 w-auto"
+                className="h-20 w-auto"
               />
             </div>
             <p className="text-gray-300 mb-6 leading-relaxed" data-testid="footer-description">
