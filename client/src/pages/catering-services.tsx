@@ -103,7 +103,7 @@ export default function CateringServices() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button 
                 onClick={scrollToContact}
-                className="bg-blue-600 hover:bg-blue-700 text-white px-10 py-4 rounded-lg font-semibold transition-colors duration-300 flex items-center justify-center premium-shadow"
+                className="bg-champagne hover:bg-champagne-dark text-deep-navy px-10 py-4 rounded-lg font-semibold transition-colors duration-300 flex items-center justify-center premium-shadow"
                 data-testid="button-catering-booking"
               >
                 <Calendar className="w-5 h-5 mr-2" />
@@ -132,7 +132,7 @@ export default function CateringServices() {
             <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6 text-deep-navy" data-testid="services-title">
               Our <span className="text-champagne">Catering</span> Services
             </h2>
-            <div className="w-32 h-1 bg-blue-600 mx-auto mb-8"></div>
+            <div className="w-32 h-1 bg-champagne mx-auto mb-8"></div>
             <p className="text-xl text-navy-light max-w-4xl mx-auto leading-relaxed" data-testid="services-subtitle">
               From intimate family gatherings to grand wedding celebrations, we provide authentic Tamil cuisine and premium catering services
             </p>
@@ -145,7 +145,7 @@ export default function CateringServices() {
                 className="text-center p-8 bg-marble-white rounded-xl premium-shadow hover:scale-105 transition-all duration-300"
                 data-testid={`service-${index}`}
               >
-                <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white">
+                <div className="w-16 h-16 bg-gold-500 rounded-full flex items-center justify-center mx-auto mb-4 text-black">
                   {service.icon}
                 </div>
                 <h3 className="text-xl font-playfair font-semibold mb-3 text-deep-navy" data-testid={`service-title-${index}`}>
@@ -342,7 +342,7 @@ export default function CateringServices() {
             <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6 text-deep-navy" data-testid="menu-title">
               Our <span className="text-champagne">Signature</span> Menu
             </h2>
-            <div className="w-32 h-1 bg-blue-600 mx-auto mb-8"></div>
+            <div className="w-32 h-1 bg-champagne mx-auto mb-8"></div>
             <p className="text-xl text-navy-light max-w-4xl mx-auto leading-relaxed" data-testid="menu-subtitle">
               Authentic Tamil flavors prepared with traditional recipes and premium ingredients
             </p>
@@ -361,7 +361,7 @@ export default function CateringServices() {
                 <ul className="space-y-3">
                   {category.items.map((item, itemIndex) => (
                     <li key={itemIndex} className="flex items-center text-navy-light" data-testid={`menu-item-${index}-${itemIndex}`}>
-                      <CheckCircle className="w-5 h-5 text-blue-600 mr-3 flex-shrink-0" />
+                      <CheckCircle className="w-5 h-5 text-champagne mr-3 flex-shrink-0" />
                       {item}
                     </li>
                   ))}
@@ -379,7 +379,7 @@ export default function CateringServices() {
             <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6 text-deep-navy" data-testid="gallery-title">
               Catering <span className="text-champagne">Excellence</span>
             </h2>
-            <div className="w-32 h-1 bg-blue-600 mx-auto mb-8"></div>
+            <div className="w-32 h-1 bg-champagne mx-auto mb-8"></div>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -432,7 +432,7 @@ export default function CateringServices() {
             <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6 text-deep-navy" data-testid="pricing-title">
               Catering <span className="text-champagne">Packages</span>
             </h2>
-            <div className="w-32 h-1 bg-blue-600 mx-auto mb-8"></div>
+            <div className="w-32 h-1 bg-champagne mx-auto mb-8"></div>
             <p className="text-xl text-navy-light max-w-4xl mx-auto leading-relaxed" data-testid="pricing-subtitle">
               Choose from our carefully crafted packages designed to suit every celebration and budget
             </p>
@@ -442,7 +442,7 @@ export default function CateringServices() {
             {packages.map((pkg, index) => (
               <div 
                 key={index}
-                className={`bg-white p-8 rounded-xl premium-shadow text-center ${index === 1 ? 'scale-105 border-2 border-blue-600' : ''}`}
+                className={`bg-white p-8 rounded-xl premium-shadow text-center ${index === 1 ? 'scale-105 border-2 border-champagne' : ''}`}
                 data-testid={`package-${index}`}
               >
                 <h3 className="text-2xl font-playfair font-bold mb-4 text-deep-navy" data-testid={`package-name-${index}`}>
@@ -454,14 +454,14 @@ export default function CateringServices() {
                 <ul className="space-y-3 mb-8">
                   {pkg.features.map((feature, featureIndex) => (
                     <li key={featureIndex} className="flex items-center text-navy-light" data-testid={`package-feature-${index}-${featureIndex}`}>
-                      <CheckCircle className="w-5 h-5 text-blue-600 mr-3 flex-shrink-0" />
+                      <CheckCircle className="w-5 h-5 text-champagne mr-3 flex-shrink-0" />
                       {feature}
                     </li>
                   ))}
                 </ul>
                 <button 
                   onClick={scrollToContact}
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition-colors duration-300"
+                  className="w-full bg-champagne hover:bg-champagne-dark text-deep-navy py-3 rounded-lg font-semibold transition-colors duration-300"
                   data-testid={`package-button-${index}`}
                 >
                   Choose Package
@@ -485,7 +485,7 @@ export default function CateringServices() {
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             <div className="text-center">
-              <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-champagne rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg className="w-8 h-8 text-deep-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
@@ -495,7 +495,7 @@ export default function CateringServices() {
             </div>
             
             <div className="text-center">
-              <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-champagne rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg className="w-8 h-8 text-deep-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
@@ -505,7 +505,7 @@ export default function CateringServices() {
             </div>
             
             <div className="text-center">
-              <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-champagne rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg className="w-8 h-8 text-deep-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -519,7 +519,7 @@ export default function CateringServices() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button 
               onClick={scrollToContact}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-10 py-4 rounded-lg font-semibold transition-colors duration-300"
+              className="bg-champagne hover:bg-champagne-dark text-deep-navy px-10 py-4 rounded-lg font-semibold transition-colors duration-300"
               data-testid="button-contact-catering"
             >
               Request Quote
