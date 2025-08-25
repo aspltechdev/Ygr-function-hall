@@ -49,7 +49,6 @@ export default function Footer() {
               <li><button onClick={() => scrollToSection('facilities')} className="text-gray-400 hover:text-gold-400 transition-colors text-left" data-testid="footer-link-facilities">Facilities</button></li>
               <li><button onClick={() => scrollToSection('gallery')} className="text-gray-400 hover:text-gold-400 transition-colors text-left" data-testid="footer-link-gallery">Gallery</button></li>
               <li><button onClick={() => scrollToSection('events')} className="text-gray-400 hover:text-gold-400 transition-colors text-left" data-testid="footer-link-events">Events</button></li>
-              <li><button onClick={() => scrollToSection('pricing')} className="text-gray-400 hover:text-gold-400 transition-colors text-left" data-testid="footer-link-pricing">Pricing</button></li>
               <li><button onClick={() => scrollToSection('contact')} className="text-gray-400 hover:text-gold-400 transition-colors text-left" data-testid="footer-link-contact">Contact</button></li>
             </ul>
           </div>
