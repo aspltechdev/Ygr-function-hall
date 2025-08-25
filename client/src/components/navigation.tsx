@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
-import logoImage from "@assets/generated_images/Pure_transparent_YGR_logo_4d587395.png";
+// Using text-based logo for better reliability
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -34,11 +34,9 @@ export default function Navigation() {
     <nav className="bg-black text-white fixed w-full z-50 shadow-lg" data-testid="navigation">
       <div className="container mx-auto px-4 py-4 flex justify-between items-center">
         <div className="flex items-center" data-testid="logo">
-          <img 
-            src={logoImage} 
-            alt="YGR Function Hall Logo" 
-            className="h-20 w-auto"
-          />
+          <div className="text-3xl font-playfair font-bold text-gold-400">
+            YGR Function Hall
+          </div>
         </div>
         
         <div className="hidden md:flex space-x-8">
