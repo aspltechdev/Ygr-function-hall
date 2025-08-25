@@ -159,90 +159,164 @@ export default function CateringServices() {
         </div>
       </section>
 
-      {/* Founder & CEO Section */}
+      {/* Founder's Story Section */}
       <section className="py-20 bg-deep-navy text-white">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6" data-testid="founder-title">
-                Meet Our <span className="text-champagne">Celebrity Chef</span>
+              <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6" data-testid="founder-story-title">
+                The <span className="text-champagne">Founder's Story</span>
               </h2>
               <div className="w-32 h-1 bg-champagne mx-auto mb-8"></div>
+              <p className="text-xl text-cream-light max-w-4xl mx-auto leading-relaxed">
+                A culinary journey of passion, dedication, and the pursuit of authentic Tamil flavors
+              </p>
             </div>
             
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <div className="text-center lg:text-left">
-                <div className="mb-8">
-                  <h3 className="text-3xl md:text-4xl font-playfair font-bold mb-2 text-champagne" data-testid="founder-name">
+            {/* Main Story Content */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-16">
+              <div className="lg:col-span-2 space-y-8">
+                <div className="bg-black bg-opacity-30 p-8 rounded-xl border border-champagne">
+                  <h3 className="text-3xl md:text-4xl font-playfair font-bold mb-4 text-champagne" data-testid="founder-name">
                     Dharuman H
                   </h3>
-                  <p className="text-xl text-cream mb-2" data-testid="founder-title-en">
+                  <p className="text-xl text-cream mb-2" data-testid="founder-title">
                     Founder & CEO, YGR Group
                   </p>
-                  <p className="text-lg text-champagne mb-4" data-testid="founder-designation">
+                  <p className="text-lg text-champagne mb-6" data-testid="founder-designation">
                     Celebrity Chef • மாநிலச் செயலாளர் (Samiyal Kalangarkal Ani)
                   </p>
+                  
+                  <div className="space-y-6 text-cream-light">
+                    <p className="text-lg leading-relaxed" data-testid="story-paragraph-1">
+                      Chef Dharuman H's culinary journey began with a simple yet profound love for authentic Tamil cuisine. 
+                      Born and raised in Tamil Nadu, he grew up surrounded by the rich aromas and traditional cooking methods 
+                      that would later define his culinary philosophy. His grandmother's kitchen became his first classroom, 
+                      where he learned the sacred art of balancing spices and the importance of cooking with heart.
+                    </p>
+                    
+                    <p className="text-lg leading-relaxed" data-testid="story-paragraph-2">
+                      The early years were marked by relentless learning and experimentation. Dharuman spent countless hours 
+                      mastering traditional Tamil recipes, understanding the nuances of regional variations, and developing 
+                      his signature approach to authentic flavors. His dedication to preserving culinary heritage while 
+                      adapting to modern presentation set him apart in the culinary world.
+                    </p>
+                    
+                    <p className="text-lg leading-relaxed" data-testid="story-paragraph-3">
+                      The turning point came with the establishment of <span className="text-champagne font-semibold">Yammy Garden Restaurant</span>. 
+                      This humble beginning became the cornerstone of what would evolve into the prestigious YGR Group. 
+                      At Yammy Garden, Dharuman honed his skills in multi-style food preparation, serving diverse palates 
+                      while maintaining the authenticity that became his trademark.
+                    </p>
+                    
+                    <p className="text-lg leading-relaxed" data-testid="story-paragraph-4">
+                      Years of tireless dedication, innovation, and an unwavering commitment to quality transformed the 
+                      small restaurant into a culinary empire. Dharuman's expertise expanded beyond traditional boundaries, 
+                      mastering contemporary fusion techniques while never losing sight of his Tamil roots. His reputation 
+                      as a celebrity chef grew, earning him recognition as மாநிலச் செயலாளர் (State Secretary) of Samiyal Kalangarkal Ani.
+                    </p>
+                  </div>
                 </div>
                 
-                <div className="space-y-6">
-                  <p className="text-lg leading-relaxed text-cream-light" data-testid="founder-description-1">
-                    Chef Dharuman H brings multi-level expertise in all styles of food preparation, from traditional Tamil 
-                    cuisine to contemporary fusion dishes. His culinary journey spans decades of dedication to the art 
-                    of cooking and hospitality excellence.
-                  </p>
-                  
-                  <p className="text-lg leading-relaxed text-cream-light" data-testid="founder-description-2">
-                    Starting from humble beginnings at <span className="text-champagne font-semibold">Yammy Garden Restaurant</span>, 
-                    Chef Dharuman's unwavering commitment and innovative approach to authentic Tamil flavors laid the 
-                    foundation for what would become the prestigious YGR Group.
-                  </p>
-                  
-                  <p className="text-lg leading-relaxed text-cream-light" data-testid="founder-description-3">
-                    Through years of hard work and culinary excellence, he transformed his vision into reality, 
-                    establishing YGR Function Hall as Coimbatore's premier destination for authentic Tamil cuisine 
-                    and exceptional catering services.
-                  </p>
+                <div className="bg-champagne bg-opacity-10 p-8 rounded-xl border border-champagne">
+                  <h4 className="text-2xl font-playfair font-semibold mb-6 text-champagne">
+                    The Vision Realized: YGR Group
+                  </h4>
+                  <div className="space-y-4 text-cream-light">
+                    <p className="text-lg leading-relaxed" data-testid="vision-paragraph-1">
+                      The transformation from Yammy Garden Restaurant to YGR Group represents more than business growth—it 
+                      embodies Dharuman's vision of creating a complete culinary ecosystem. YGR Function Hall emerged as 
+                      the crown jewel, combining his culinary mastery with world-class hospitality.
+                    </p>
+                    
+                    <p className="text-lg leading-relaxed" data-testid="vision-paragraph-2">
+                      Today, under Dharuman's leadership, YGR Group stands as Coimbatore's premier destination for authentic 
+                      Tamil cuisine and exceptional catering services. His multi-level expertise encompasses traditional 
+                      wedding feasts, corporate catering, and innovative fusion presentations, making every celebration 
+                      a memorable culinary experience.
+                    </p>
+                  </div>
                 </div>
               </div>
               
               <div className="space-y-8">
                 <div className="bg-black bg-opacity-30 p-8 rounded-xl border border-champagne">
                   <h4 className="text-2xl font-playfair font-semibold mb-6 text-champagne text-center">
-                    Culinary Excellence
+                    Culinary Milestones
                   </h4>
-                  <div className="grid grid-cols-1 gap-4">
-                    <div className="flex items-center">
-                      <ChefHat className="w-6 h-6 text-champagne mr-3" />
-                      <span className="text-cream-light">Multi-style Food Expertise</span>
+                  <div className="space-y-6">
+                    <div className="border-l-4 border-champagne pl-4">
+                      <h5 className="font-semibold text-champagne">Early Beginnings</h5>
+                      <p className="text-sm text-cream-light">Traditional Tamil cooking foundations</p>
                     </div>
-                    <div className="flex items-center">
-                      <Star className="w-6 h-6 text-champagne mr-3" />
-                      <span className="text-cream-light">Traditional Tamil Cuisine Master</span>
+                    <div className="border-l-4 border-champagne pl-4">
+                      <h5 className="font-semibold text-champagne">Yammy Garden Era</h5>
+                      <p className="text-sm text-cream-light">Multi-style cuisine mastery</p>
                     </div>
-                    <div className="flex items-center">
-                      <Users className="w-6 h-6 text-champagne mr-3" />
-                      <span className="text-cream-light">Celebrity Chef Recognition</span>
+                    <div className="border-l-4 border-champagne pl-4">
+                      <h5 className="font-semibold text-champagne">Celebrity Recognition</h5>
+                      <p className="text-sm text-cream-light">மாநிலச் செயலாளர் achievement</p>
                     </div>
-                    <div className="flex items-center">
-                      <CheckCircle className="w-6 h-6 text-champagne mr-3" />
-                      <span className="text-cream-light">மாநிலச் செயலாளர் (State Secretary)</span>
+                    <div className="border-l-4 border-champagne pl-4">
+                      <h5 className="font-semibold text-champagne">YGR Group</h5>
+                      <p className="text-sm text-cream-light">Premier catering empire</p>
                     </div>
                   </div>
                 </div>
                 
                 <div className="bg-champagne bg-opacity-10 p-6 rounded-xl border border-champagne">
                   <h4 className="text-xl font-playfair font-semibold mb-4 text-champagne text-center">
-                    Growth Journey
+                    Expertise Areas
                   </h4>
-                  <div className="text-center">
-                    <div className="text-cream-light">
-                      <div className="mb-2">🌱 <span className="font-semibold">Yammy Garden Restaurant</span></div>
-                      <div className="text-champagne mb-2">↓</div>
-                      <div>🏆 <span className="font-semibold text-champagne">YGR Group</span></div>
+                  <div className="grid grid-cols-1 gap-3">
+                    <div className="flex items-center">
+                      <ChefHat className="w-5 h-5 text-champagne mr-3" />
+                      <span className="text-sm text-cream-light">Traditional Tamil Cuisine</span>
+                    </div>
+                    <div className="flex items-center">
+                      <Star className="w-5 h-5 text-champagne mr-3" />
+                      <span className="text-sm text-cream-light">Wedding Feast Specialization</span>
+                    </div>
+                    <div className="flex items-center">
+                      <Users className="w-5 h-5 text-champagne mr-3" />
+                      <span className="text-sm text-cream-light">Corporate Catering</span>
+                    </div>
+                    <div className="flex items-center">
+                      <CheckCircle className="w-5 h-5 text-champagne mr-3" />
+                      <span className="text-sm text-cream-light">Fusion Innovation</span>
                     </div>
                   </div>
                 </div>
+                
+                <div className="bg-black bg-opacity-30 p-6 rounded-xl border border-champagne text-center">
+                  <h4 className="text-lg font-playfair font-semibold mb-3 text-champagne">
+                    Journey Timeline
+                  </h4>
+                  <div className="space-y-3 text-cream-light text-sm">
+                    <div>🌱 <span className="font-semibold">Childhood</span><br />Traditional Learning</div>
+                    <div className="text-champagne">↓</div>
+                    <div>👨‍🍳 <span className="font-semibold">Yammy Garden</span><br />Foundation Years</div>
+                    <div className="text-champagne">↓</div>
+                    <div>⭐ <span className="font-semibold">Celebrity Chef</span><br />Recognition</div>
+                    <div className="text-champagne">↓</div>
+                    <div>🏆 <span className="font-semibold text-champagne">YGR Group</span><br />Culinary Empire</div>
+                  </div>
+                </div>
               </div>
+            </div>
+            
+            {/* Philosophy Section */}
+            <div className="bg-champagne bg-opacity-10 p-8 rounded-xl border border-champagne text-center">
+              <h4 className="text-2xl font-playfair font-semibold mb-6 text-champagne">
+                Culinary Philosophy
+              </h4>
+              <blockquote className="text-xl italic text-cream-light leading-relaxed max-w-4xl mx-auto">
+                "Every dish tells a story, every spice carries tradition, and every meal creates memories. 
+                My journey from Yammy Garden to YGR Group has been guided by one principle: to honor 
+                the authentic flavors of Tamil cuisine while creating experiences that celebrate life's 
+                most precious moments."
+              </blockquote>
+              <p className="text-champagne mt-4 font-semibold">- Chef Dharuman H</p>
             </div>
           </div>
         </div>
