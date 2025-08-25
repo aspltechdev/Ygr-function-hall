@@ -1,3 +1,5 @@
+import logoImage from "@assets/generated_images/YGR_Function_Hall_logo_7d94bba2.png";
+
 export default function Footer() {
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -11,8 +13,12 @@ export default function Footer() {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="col-span-1 md:col-span-2">
-            <div className="text-3xl font-playfair font-bold text-gold-400 mb-4" data-testid="footer-logo">
-              YGR Function Hall
+            <div className="mb-4" data-testid="footer-logo">
+              <img 
+                src={logoImage} 
+                alt="YGR Function Hall Logo" 
+                className="h-16 w-auto"
+              />
             </div>
             <p className="text-gray-300 mb-6 leading-relaxed" data-testid="footer-description">
               Where every celebration becomes an unforgettable memory. Experience elegance, professionalism, and exceptional service at Coimbatore's premier function hall.
