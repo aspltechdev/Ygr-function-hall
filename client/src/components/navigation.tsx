@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
-import logoImage from "@assets/generated_images/Transparent_YGR_Function_Hall_logo_9a6d6365.png";
+import logoImage from "@assets/generated_images/Pure_transparent_YGR_logo_4d587395.png";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -37,7 +37,7 @@ export default function Navigation() {
           <img 
             src={logoImage} 
             alt="YGR Function Hall Logo" 
-            className="h-16 w-auto"
+            className="h-20 w-auto"
           />
         </div>
         
