@@ -14,7 +14,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="col-span-1 md:col-span-2">
             <div className="mb-4" data-testid="footer-logo">
-              <div className="flex flex-col font-bold text-gold-400" style={{fontFamily: 'Trojan Pro'}}>
+              <div className="flex flex-col font-bold text-gold-400" style={{fontFamily: 'Trajan Pro'}}>
                 <div className="text-4xl leading-tight">YGR</div>
                 <div className="text-xl leading-tight">Function Hall</div>
               </div>
