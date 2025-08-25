@@ -1,4 +1,4 @@
-import logoImage from "@assets/generated_images/Transparent_gold_YGR_logo_3f9803f4.png";
+import logoImage from "@assets/generated_images/Transparent_YGR_Function_Hall_logo_9a6d6365.png";
 
 export default function Footer() {
   const scrollToSection = (sectionId: string) => {
