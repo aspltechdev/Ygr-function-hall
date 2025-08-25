@@ -14,8 +14,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="col-span-1 md:col-span-2">
             <div className="mb-4" data-testid="footer-logo">
-              <div className="text-4xl font-playfair font-bold text-gold-400">
-                YGR Function Hall
+              <div className="flex flex-col font-playfair font-bold text-gold-400">
+                <div className="text-4xl leading-tight">YGR</div>
+                <div className="text-xl leading-tight">Function Hall</div>
               </div>
             </div>
             <p className="text-gray-300 mb-6 leading-relaxed" data-testid="footer-description">
