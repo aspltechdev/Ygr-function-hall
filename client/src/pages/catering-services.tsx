@@ -103,7 +103,7 @@ export default function CateringServices() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button 
                 onClick={scrollToContact}
-                className="bg-champagne hover:bg-champagne-dark text-deep-navy px-10 py-4 rounded-lg font-semibold transition-colors duration-300 flex items-center justify-center premium-shadow"
+                className="bg-blue-600 hover:bg-blue-700 text-white px-10 py-4 rounded-lg font-semibold transition-colors duration-300 flex items-center justify-center premium-shadow"
                 data-testid="button-catering-booking"
               >
                 <Calendar className="w-5 h-5 mr-2" />
@@ -132,7 +132,7 @@ export default function CateringServices() {
             <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6 text-deep-navy" data-testid="services-title">
               Our <span className="text-champagne">Catering</span> Services
             </h2>
-            <div className="w-32 h-1 bg-champagne mx-auto mb-8"></div>
+            <div className="w-32 h-1 bg-blue-600 mx-auto mb-8"></div>
             <p className="text-xl text-navy-light max-w-4xl mx-auto leading-relaxed" data-testid="services-subtitle">
               From intimate family gatherings to grand wedding celebrations, we provide authentic Tamil cuisine and premium catering services
             </p>
@@ -145,7 +145,7 @@ export default function CateringServices() {
                 className="text-center p-8 bg-marble-white rounded-xl premium-shadow hover:scale-105 transition-all duration-300"
                 data-testid={`service-${index}`}
               >
-                <div className="w-16 h-16 bg-champagne rounded-full flex items-center justify-center mx-auto mb-4 text-deep-navy">
+                <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4 text-white">
                   {service.icon}
                 </div>
                 <h3 className="text-xl font-playfair font-semibold mb-3 text-deep-navy" data-testid={`service-title-${index}`}>
@@ -168,7 +168,7 @@ export default function CateringServices() {
               <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6" data-testid="founder-story-title">
                 The <span className="text-champagne">Founder's Story</span>
               </h2>
-              <div className="w-32 h-1 bg-champagne mx-auto mb-8"></div>
+              <div className="w-32 h-1 bg-white mx-auto mb-8"></div>
               <p className="text-xl text-cream-light max-w-4xl mx-auto leading-relaxed">
                 A culinary journey of passion, dedication, and the pursuit of authentic Tamil flavors
               </p>
@@ -177,7 +177,7 @@ export default function CateringServices() {
             {/* Main Story Content */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-16">
               <div className="lg:col-span-2 space-y-8">
-                <div className="bg-black bg-opacity-30 p-8 rounded-xl border border-champagne">
+                <div className="bg-black bg-opacity-30 p-8 rounded-xl border border-gray-500">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-8">
                     <div>
                       <h3 className="text-3xl md:text-4xl font-playfair font-bold mb-4 text-champagne" data-testid="founder-name">
@@ -194,7 +194,7 @@ export default function CateringServices() {
                       <img 
                         src={founderPhoto} 
                         alt="Chef Dharuman H - Founder & CEO of YGR Group"
-                        className="w-80 h-80 object-cover rounded-2xl border-8 border-champagne premium-shadow transform hover:scale-105 transition-transform duration-300"
+                        className="w-80 h-80 object-cover rounded-2xl border-8 border-gray-300 premium-shadow transform hover:scale-105 transition-transform duration-300"
                         data-testid="founder-photo"
                       />
                     </div>
@@ -216,7 +216,7 @@ export default function CateringServices() {
                     </p>
                     
                     <p className="text-lg leading-relaxed" data-testid="story-paragraph-3">
-                      The turning point came with the establishment of <span className="text-champagne font-semibold">Yammy Garden Restaurant</span>. 
+                      The turning point came with the establishment of <span className="text-white font-semibold">Yammy Garden Restaurant</span>. 
                       This humble beginning became the cornerstone of what would evolve into the prestigious YGR Group. 
                       At Yammy Garden, Dharuman honed his skills in multi-style food preparation, serving diverse palates 
                       while maintaining the authenticity that became his trademark.
@@ -231,8 +231,8 @@ export default function CateringServices() {
                   </div>
                 </div>
                 
-                <div className="bg-champagne bg-opacity-10 p-8 rounded-xl border border-champagne">
-                  <h4 className="text-2xl font-playfair font-semibold mb-6 text-champagne">
+                <div className="bg-gray-700 bg-opacity-30 p-8 rounded-xl border border-gray-500">
+                  <h4 className="text-2xl font-playfair font-semibold mb-6 text-white">
                     The Vision Realized: YGR Group
                   </h4>
                   <div className="space-y-4 text-cream-light">
@@ -253,74 +253,74 @@ export default function CateringServices() {
               </div>
               
               <div className="space-y-8">
-                <div className="bg-black bg-opacity-30 p-8 rounded-xl border border-champagne">
-                  <h4 className="text-2xl font-playfair font-semibold mb-6 text-champagne text-center">
+                <div className="bg-black bg-opacity-30 p-8 rounded-xl border border-gray-500">
+                  <h4 className="text-2xl font-playfair font-semibold mb-6 text-white text-center">
                     Culinary Milestones
                   </h4>
                   <div className="space-y-6">
                     <div className="border-l-4 border-champagne pl-4">
-                      <h5 className="font-semibold text-champagne">Early Beginnings</h5>
+                      <h5 className="font-semibold text-white">Early Beginnings</h5>
                       <p className="text-sm text-cream-light">Traditional Tamil cooking foundations</p>
                     </div>
                     <div className="border-l-4 border-champagne pl-4">
-                      <h5 className="font-semibold text-champagne">Yammy Garden Era</h5>
+                      <h5 className="font-semibold text-white">Yammy Garden Era</h5>
                       <p className="text-sm text-cream-light">Multi-style cuisine mastery</p>
                     </div>
                     <div className="border-l-4 border-champagne pl-4">
-                      <h5 className="font-semibold text-champagne">Celebrity Recognition</h5>
+                      <h5 className="font-semibold text-white">Celebrity Recognition</h5>
                       <p className="text-sm text-cream-light">மாநிலச் செயலாளர் achievement</p>
                     </div>
                     <div className="border-l-4 border-champagne pl-4">
-                      <h5 className="font-semibold text-champagne">YGR Group</h5>
+                      <h5 className="font-semibold text-white">YGR Group</h5>
                       <p className="text-sm text-cream-light">Premier catering empire</p>
                     </div>
                   </div>
                 </div>
                 
-                <div className="bg-champagne bg-opacity-10 p-6 rounded-xl border border-champagne">
-                  <h4 className="text-xl font-playfair font-semibold mb-4 text-champagne text-center">
+                <div className="bg-gray-700 bg-opacity-30 p-6 rounded-xl border border-gray-500">
+                  <h4 className="text-xl font-playfair font-semibold mb-4 text-white text-center">
                     Expertise Areas
                   </h4>
                   <div className="grid grid-cols-1 gap-3">
                     <div className="flex items-center">
-                      <ChefHat className="w-5 h-5 text-champagne mr-3" />
+                      <ChefHat className="w-5 h-5 text-white mr-3" />
                       <span className="text-sm text-cream-light">Traditional Tamil Cuisine</span>
                     </div>
                     <div className="flex items-center">
-                      <Star className="w-5 h-5 text-champagne mr-3" />
+                      <Star className="w-5 h-5 text-white mr-3" />
                       <span className="text-sm text-cream-light">Wedding Feast Specialization</span>
                     </div>
                     <div className="flex items-center">
-                      <Users className="w-5 h-5 text-champagne mr-3" />
+                      <Users className="w-5 h-5 text-white mr-3" />
                       <span className="text-sm text-cream-light">Corporate Catering</span>
                     </div>
                     <div className="flex items-center">
-                      <CheckCircle className="w-5 h-5 text-champagne mr-3" />
+                      <CheckCircle className="w-5 h-5 text-white mr-3" />
                       <span className="text-sm text-cream-light">Fusion Innovation</span>
                     </div>
                   </div>
                 </div>
                 
-                <div className="bg-black bg-opacity-30 p-6 rounded-xl border border-champagne text-center">
-                  <h4 className="text-lg font-playfair font-semibold mb-3 text-champagne">
+                <div className="bg-black bg-opacity-30 p-6 rounded-xl border border-gray-500 text-center">
+                  <h4 className="text-lg font-playfair font-semibold mb-3 text-white">
                     Journey Timeline
                   </h4>
                   <div className="space-y-3 text-cream-light text-sm">
                     <div>🌱 <span className="font-semibold">Childhood</span><br />Traditional Learning</div>
-                    <div className="text-champagne">↓</div>
+                    <div className="text-white">↓</div>
                     <div>👨‍🍳 <span className="font-semibold">Yammy Garden</span><br />Foundation Years</div>
-                    <div className="text-champagne">↓</div>
+                    <div className="text-white">↓</div>
                     <div>⭐ <span className="font-semibold">Celebrity Chef</span><br />Recognition</div>
-                    <div className="text-champagne">↓</div>
-                    <div>🏆 <span className="font-semibold text-champagne">YGR Group</span><br />Culinary Empire</div>
+                    <div className="text-white">↓</div>
+                    <div>🏆 <span className="font-semibold text-white">YGR Group</span><br />Culinary Empire</div>
                   </div>
                 </div>
               </div>
             </div>
             
             {/* Philosophy Section */}
-            <div className="bg-champagne bg-opacity-10 p-8 rounded-xl border border-champagne text-center">
-              <h4 className="text-2xl font-playfair font-semibold mb-6 text-champagne">
+            <div className="bg-gray-700 bg-opacity-30 p-8 rounded-xl border border-gray-500 text-center">
+              <h4 className="text-2xl font-playfair font-semibold mb-6 text-white">
                 Culinary Philosophy
               </h4>
               <blockquote className="text-xl italic text-cream-light leading-relaxed max-w-4xl mx-auto">
@@ -329,7 +329,7 @@ export default function CateringServices() {
                 the authentic flavors of Tamil cuisine while creating experiences that celebrate life's 
                 most precious moments."
               </blockquote>
-              <p className="text-champagne mt-4 font-semibold">- Chef Dharuman H</p>
+              <p className="text-white mt-4 font-semibold">- Chef Dharuman H</p>
             </div>
           </div>
         </div>
@@ -342,7 +342,7 @@ export default function CateringServices() {
             <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6 text-deep-navy" data-testid="menu-title">
               Our <span className="text-champagne">Signature</span> Menu
             </h2>
-            <div className="w-32 h-1 bg-champagne mx-auto mb-8"></div>
+            <div className="w-32 h-1 bg-blue-600 mx-auto mb-8"></div>
             <p className="text-xl text-navy-light max-w-4xl mx-auto leading-relaxed" data-testid="menu-subtitle">
               Authentic Tamil flavors prepared with traditional recipes and premium ingredients
             </p>
@@ -361,7 +361,7 @@ export default function CateringServices() {
                 <ul className="space-y-3">
                   {category.items.map((item, itemIndex) => (
                     <li key={itemIndex} className="flex items-center text-navy-light" data-testid={`menu-item-${index}-${itemIndex}`}>
-                      <CheckCircle className="w-5 h-5 text-champagne mr-3 flex-shrink-0" />
+                      <CheckCircle className="w-5 h-5 text-blue-600 mr-3 flex-shrink-0" />
                       {item}
                     </li>
                   ))}
@@ -379,7 +379,7 @@ export default function CateringServices() {
             <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6 text-deep-navy" data-testid="gallery-title">
               Catering <span className="text-champagne">Excellence</span>
             </h2>
-            <div className="w-32 h-1 bg-champagne mx-auto mb-8"></div>
+            <div className="w-32 h-1 bg-blue-600 mx-auto mb-8"></div>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -432,7 +432,7 @@ export default function CateringServices() {
             <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6 text-deep-navy" data-testid="pricing-title">
               Catering <span className="text-champagne">Packages</span>
             </h2>
-            <div className="w-32 h-1 bg-champagne mx-auto mb-8"></div>
+            <div className="w-32 h-1 bg-blue-600 mx-auto mb-8"></div>
             <p className="text-xl text-navy-light max-w-4xl mx-auto leading-relaxed" data-testid="pricing-subtitle">
               Choose from our carefully crafted packages designed to suit every celebration and budget
             </p>
@@ -442,7 +442,7 @@ export default function CateringServices() {
             {packages.map((pkg, index) => (
               <div 
                 key={index}
-                className={`bg-white p-8 rounded-xl premium-shadow text-center ${index === 1 ? 'scale-105 border-2 border-champagne' : ''}`}
+                className={`bg-white p-8 rounded-xl premium-shadow text-center ${index === 1 ? 'scale-105 border-2 border-blue-600' : ''}`}
                 data-testid={`package-${index}`}
               >
                 <h3 className="text-2xl font-playfair font-bold mb-4 text-deep-navy" data-testid={`package-name-${index}`}>
@@ -454,14 +454,14 @@ export default function CateringServices() {
                 <ul className="space-y-3 mb-8">
                   {pkg.features.map((feature, featureIndex) => (
                     <li key={featureIndex} className="flex items-center text-navy-light" data-testid={`package-feature-${index}-${featureIndex}`}>
-                      <CheckCircle className="w-5 h-5 text-champagne mr-3 flex-shrink-0" />
+                      <CheckCircle className="w-5 h-5 text-blue-600 mr-3 flex-shrink-0" />
                       {feature}
                     </li>
                   ))}
                 </ul>
                 <button 
                   onClick={scrollToContact}
-                  className="w-full bg-champagne hover:bg-champagne-dark text-deep-navy py-3 rounded-lg font-semibold transition-colors duration-300"
+                  className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition-colors duration-300"
                   data-testid={`package-button-${index}`}
                 >
                   Choose Package
@@ -478,40 +478,40 @@ export default function CateringServices() {
           <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6" data-testid="contact-title">
             Book Your <span className="text-champagne">Catering Service</span>
           </h2>
-          <div className="w-32 h-1 bg-champagne mx-auto mb-8"></div>
+          <div className="w-32 h-1 bg-blue-600 mx-auto mb-8"></div>
           <p className="text-xl text-cream-light mb-12 max-w-3xl mx-auto" data-testid="contact-subtitle">
             Contact us today to discuss your catering requirements and create a memorable dining experience for your guests
           </p>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             <div className="text-center">
-              <div className="w-16 h-16 bg-champagne rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg className="w-8 h-8 text-deep-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                 </svg>
               </div>
-              <h3 className="text-lg font-semibold mb-2 text-champagne">Phone</h3>
+              <h3 className="text-lg font-semibold mb-2 text-white">Phone</h3>
               <p className="text-cream-light">+91 97873 32953</p>
             </div>
             
             <div className="text-center">
-              <div className="w-16 h-16 bg-champagne rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg className="w-8 h-8 text-deep-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </div>
-              <h3 className="text-lg font-semibold mb-2 text-champagne">Email</h3>
+              <h3 className="text-lg font-semibold mb-2 text-white">Email</h3>
               <p className="text-cream-light">catering@ygrfunctionhall.com</p>
             </div>
             
             <div className="text-center">
-              <div className="w-16 h-16 bg-champagne rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg className="w-8 h-8 text-deep-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
               </div>
-              <h3 className="text-lg font-semibold mb-2 text-champagne">Location</h3>
+              <h3 className="text-lg font-semibold mb-2 text-white">Location</h3>
               <p className="text-cream-light">YGR Function Hall<br />Coimbatore</p>
             </div>
           </div>
@@ -519,7 +519,7 @@ export default function CateringServices() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button 
               onClick={scrollToContact}
-              className="bg-champagne hover:bg-champagne-dark text-deep-navy px-10 py-4 rounded-lg font-semibold transition-colors duration-300"
+              className="bg-blue-600 hover:bg-blue-700 text-white px-10 py-4 rounded-lg font-semibold transition-colors duration-300"
               data-testid="button-contact-catering"
             >
               Request Quote
