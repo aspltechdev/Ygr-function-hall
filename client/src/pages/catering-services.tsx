@@ -178,8 +178,8 @@ export default function CateringServices() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-16">
               <div className="lg:col-span-2 space-y-8">
                 <div className="bg-black bg-opacity-30 p-8 rounded-xl border border-champagne">
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center mb-8">
-                    <div className="md:col-span-2">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-8">
+                    <div>
                       <h3 className="text-3xl md:text-4xl font-playfair font-bold mb-4 text-champagne" data-testid="founder-name">
                         Dharuman H
                       </h3>
@@ -194,7 +194,7 @@ export default function CateringServices() {
                       <img 
                         src={founderPhoto} 
                         alt="Chef Dharuman H - Founder & CEO of YGR Group"
-                        className="w-48 h-48 object-cover rounded-full border-4 border-champagne premium-shadow"
+                        className="w-80 h-80 object-cover rounded-2xl border-8 border-champagne premium-shadow transform hover:scale-105 transition-transform duration-300"
                         data-testid="founder-photo"
                       />
                     </div>
