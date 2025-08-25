@@ -37,21 +37,21 @@ export default function AboutSection() {
               </p>
               <div className="flex justify-center">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl">
-                  <div className="text-center p-6 bg-white rounded-lg premium-shadow border border-pearl-gray hover:shadow-xl transition-shadow duration-300">
-                    <div className="text-4xl font-bold text-deep-navy mb-2" data-testid="stat-years">15+</div>
-                    <div className="text-sm text-navy-light font-medium">Years Excellence</div>
+                  <div className="flex flex-col items-center justify-center text-center p-6 bg-white rounded-lg premium-shadow border border-pearl-gray hover:shadow-xl transition-shadow duration-300 min-h-[120px]">
+                    <div className="text-4xl font-bold text-deep-navy mb-2 leading-none" data-testid="stat-years">15+</div>
+                    <div className="text-sm text-navy-light font-medium text-center leading-tight">Years<br />Excellence</div>
                   </div>
-                  <div className="text-center p-6 bg-white rounded-lg premium-shadow border border-pearl-gray hover:shadow-xl transition-shadow duration-300">
-                    <div className="text-4xl font-bold text-deep-navy mb-2" data-testid="stat-events">2500+</div>
-                    <div className="text-sm text-navy-light font-medium">Premium Events</div>
+                  <div className="flex flex-col items-center justify-center text-center p-6 bg-white rounded-lg premium-shadow border border-pearl-gray hover:shadow-xl transition-shadow duration-300 min-h-[120px]">
+                    <div className="text-4xl font-bold text-deep-navy mb-2 leading-none" data-testid="stat-events">2500+</div>
+                    <div className="text-sm text-navy-light font-medium text-center leading-tight">Premium<br />Events</div>
                   </div>
-                  <div className="text-center p-6 bg-white rounded-lg premium-shadow border border-pearl-gray hover:shadow-xl transition-shadow duration-300">
-                    <div className="text-4xl font-bold text-deep-navy mb-2" data-testid="stat-satisfaction">98%</div>
-                    <div className="text-sm text-navy-light font-medium">Client Satisfaction</div>
+                  <div className="flex flex-col items-center justify-center text-center p-6 bg-white rounded-lg premium-shadow border border-pearl-gray hover:shadow-xl transition-shadow duration-300 min-h-[120px]">
+                    <div className="text-4xl font-bold text-deep-navy mb-2 leading-none" data-testid="stat-satisfaction">98%</div>
+                    <div className="text-sm text-navy-light font-medium text-center leading-tight">Client<br />Satisfaction</div>
                   </div>
-                  <div className="text-center p-6 bg-white rounded-lg premium-shadow border border-pearl-gray hover:shadow-xl transition-shadow duration-300">
-                    <div className="text-4xl font-bold text-deep-navy mb-2" data-testid="stat-capacity">500+</div>
-                    <div className="text-sm text-navy-light font-medium">Guest Capacity</div>
+                  <div className="flex flex-col items-center justify-center text-center p-6 bg-white rounded-lg premium-shadow border border-pearl-gray hover:shadow-xl transition-shadow duration-300 min-h-[120px]">
+                    <div className="text-4xl font-bold text-deep-navy mb-2 leading-none" data-testid="stat-capacity">500+</div>
+                    <div className="text-sm text-navy-light font-medium text-center leading-tight">Guest<br />Capacity</div>
                   </div>
                 </div>
               </div>
