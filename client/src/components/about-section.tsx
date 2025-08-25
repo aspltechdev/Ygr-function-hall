@@ -35,22 +35,24 @@ export default function AboutSection() {
                 Experience the difference that true luxury makes. At YGR Function Hall, your celebration becomes 
                 a masterpiece of elegance, sophistication, and unforgettable memories.
               </p>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div className="text-center p-4 bg-cream rounded-lg premium-shadow">
-                  <div className="text-4xl font-bold text-champagne mb-2" data-testid="stat-years">15+</div>
-                  <div className="text-sm text-navy-light font-medium">Years Excellence</div>
-                </div>
-                <div className="text-center p-4 bg-cream rounded-lg premium-shadow">
-                  <div className="text-4xl font-bold text-champagne mb-2" data-testid="stat-events">2500+</div>
-                  <div className="text-sm text-navy-light font-medium">Premium Events</div>
-                </div>
-                <div className="text-center p-4 bg-cream rounded-lg premium-shadow">
-                  <div className="text-4xl font-bold text-champagne mb-2" data-testid="stat-satisfaction">98%</div>
-                  <div className="text-sm text-navy-light font-medium">Client Satisfaction</div>
-                </div>
-                <div className="text-center p-4 bg-cream rounded-lg premium-shadow">
-                  <div className="text-4xl font-bold text-champagne mb-2" data-testid="stat-capacity">500+</div>
-                  <div className="text-sm text-navy-light font-medium">Guest Capacity</div>
+              <div className="flex justify-center">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl">
+                  <div className="text-center p-6 bg-white rounded-lg premium-shadow border border-pearl-gray hover:shadow-xl transition-shadow duration-300">
+                    <div className="text-4xl font-bold text-deep-navy mb-2" data-testid="stat-years">15+</div>
+                    <div className="text-sm text-navy-light font-medium">Years Excellence</div>
+                  </div>
+                  <div className="text-center p-6 bg-white rounded-lg premium-shadow border border-pearl-gray hover:shadow-xl transition-shadow duration-300">
+                    <div className="text-4xl font-bold text-deep-navy mb-2" data-testid="stat-events">2500+</div>
+                    <div className="text-sm text-navy-light font-medium">Premium Events</div>
+                  </div>
+                  <div className="text-center p-6 bg-white rounded-lg premium-shadow border border-pearl-gray hover:shadow-xl transition-shadow duration-300">
+                    <div className="text-4xl font-bold text-deep-navy mb-2" data-testid="stat-satisfaction">98%</div>
+                    <div className="text-sm text-navy-light font-medium">Client Satisfaction</div>
+                  </div>
+                  <div className="text-center p-6 bg-white rounded-lg premium-shadow border border-pearl-gray hover:shadow-xl transition-shadow duration-300">
+                    <div className="text-4xl font-bold text-deep-navy mb-2" data-testid="stat-capacity">500+</div>
+                    <div className="text-sm text-navy-light font-medium">Guest Capacity</div>
+                  </div>
                 </div>
               </div>
             </div>
