@@ -5,8 +5,8 @@ import SEO from "../components/seo";
 import { Calendar, ChefHat, Users, Star, Clock, CheckCircle } from "lucide-react";
 import cateringImage1 from "@assets/1000318829_1755663069066.jpg";
 import cateringImage2 from "@assets/1000330282_1755663069069.jpg";
-import cateringImage3 from "@assets/1000359253_1755663069071.jpg";
-import founderPhoto from "@assets/122006950_10213837060439488_7438968207246365277_n_1756146913654.jpg";
+import cateringImage3 from "@assets/1000319909_1755662856119.jpg";
+import founderPhoto from "@assets/1000330152_1755662531227.jpg";
 
 export default function CateringServices() {
   const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
