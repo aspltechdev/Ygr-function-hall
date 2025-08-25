@@ -1,3 +1,4 @@
+import { useState, useEffect, useRef } from "react";
 import Navigation from "../components/navigation";
 import Footer from "../components/footer";
 import SEO from "../components/seo";
@@ -8,11 +9,72 @@ import cateringImage3 from "@assets/1000359253_1755663069071.jpg";
 import founderPhoto from "@assets/122006950_10213837060439488_7438968207246365277_n_1756146913654.jpg";
 
 export default function CateringServices() {
+  const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  
   const scrollToContact = () => {
     const element = document.getElementById('contact');
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  };
+
+  const reviews = [
+    {
+      text: "Chef Dharuman and his team made our wedding reception absolutely perfect! The traditional Tamil menu was exceptional, and every guest complimented the authentic flavors. YGR Function Hall provided everything we needed for our dream celebration.",
+      author: "Rajesh Kumar",
+      event: "Wedding Reception"
+    },
+    {
+      text: "Outstanding catering service for our daughter's engagement! The variety of dishes from YGR Caterings was incredible. Chef Dharuman personally ensured every detail was perfect. Highly recommend for any special occasion!",
+      author: "Priya Subramanian", 
+      event: "Engagement Ceremony"
+    },
+    {
+      text: "YGR Function Hall exceeded our expectations for our corporate event. The professional service, delicious food, and beautiful venue made it a memorable occasion. Chef Dharuman's attention to detail is remarkable!",
+      author: "Arun Natarajan",
+      event: "Corporate Event"
+    },
+    {
+      text: "Amazing experience for our son's naming ceremony! The traditional South Indian breakfast was prepared to perfection. The hall was beautifully decorated and the service was exceptional. Thank you YGR team!",
+      author: "Meera Shankar",
+      event: "Naming Ceremony"
+    },
+    {
+      text: "YGR Function Hall made our anniversary celebration truly special. The authentic Chettinad cuisine was outstanding, and Chef Dharuman's personal touch made all the difference. We'll definitely choose YGR for future events!",
+      author: "Venkat Krishnan",
+      event: "Anniversary Celebration"
+    },
+    {
+      text: "Fantastic venue for our family reunion! The spacious hall accommodated all our relatives comfortably. The multi-cuisine options from YGR Caterings satisfied everyone's preferences. Professional service throughout!",
+      author: "Sujatha Raman",
+      event: "Family Reunion"
+    }
+  ];
+
+  // Auto scroll functionality
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentReviewIndex((prev) => (prev + 1) % reviews.length);
+    }, 5000); // Change review every 5 seconds
+
+    return () => clearInterval(interval);
+  }, [reviews.length]);
+
+  // Scroll to current review when index changes
+  useEffect(() => {
+    if (scrollContainerRef.current) {
+      const container = scrollContainerRef.current;
+      const reviewWidth = 320 + 24; // 320px width + 24px gap
+      container.scrollTo({
+        left: currentReviewIndex * reviewWidth,
+        behavior: 'smooth'
+      });
+    }
+  }, [currentReviewIndex]);
+
+  const goToReview = (index: number) => {
+    setCurrentReviewIndex(index);
   };
 
   const cateringServices = [
@@ -455,127 +517,47 @@ export default function CateringServices() {
             
             {/* Scrollable Reviews Container */}
             <div className="relative">
-              <div className="flex gap-6 overflow-x-auto pb-6 scroll-smooth scrollbar-hide" style={{WebkitOverflowScrolling: 'touch'}}>
-                <div className="flex-shrink-0 w-80 bg-white rounded-xl p-6 premium-shadow">
-                  <div className="flex items-center mb-4">
-                    <div className="flex text-yellow-400 text-lg mr-3">★★★★★</div>
-                    <span className="text-gray-600 text-sm">5/5</span>
-                  </div>
-                  <p className="text-gray-700 mb-4 leading-relaxed">
-                    "Chef Dharuman and his team made our wedding reception absolutely perfect! The traditional Tamil menu was exceptional, and every guest complimented the authentic flavors. YGR Function Hall provided everything we needed for our dream celebration."
-                  </p>
-                  <div className="flex items-center">
-                    <div className="w-10 h-10 bg-champagne rounded-full flex items-center justify-center mr-3">
-                      <span className="text-deep-navy font-semibold">R</span>
+              <div 
+                ref={scrollContainerRef}
+                className="flex gap-6 overflow-x-auto pb-6 scroll-smooth scrollbar-hide" 
+                style={{WebkitOverflowScrolling: 'touch'}}
+              >
+                {reviews.map((review, index) => (
+                  <div key={index} className="flex-shrink-0 w-80 bg-white rounded-xl p-6 premium-shadow">
+                    <div className="flex items-center mb-4">
+                      <div className="flex text-yellow-400 text-lg mr-3">★★★★★</div>
+                      <span className="text-gray-600 text-sm">5/5</span>
                     </div>
-                    <div>
-                      <p className="font-semibold text-deep-navy">Rajesh Kumar</p>
-                      <p className="text-gray-500 text-sm">Wedding Reception</p>
-                    </div>
-                  </div>
-                </div>
-                
-                <div className="flex-shrink-0 w-80 bg-white rounded-xl p-6 premium-shadow">
-                  <div className="flex items-center mb-4">
-                    <div className="flex text-yellow-400 text-lg mr-3">★★★★★</div>
-                    <span className="text-gray-600 text-sm">5/5</span>
-                  </div>
-                  <p className="text-gray-700 mb-4 leading-relaxed">
-                    "Outstanding catering service for our daughter's engagement! The variety of dishes from YGR Caterings was incredible. Chef Dharuman personally ensured every detail was perfect. Highly recommend for any special occasion!"
-                  </p>
-                  <div className="flex items-center">
-                    <div className="w-10 h-10 bg-champagne rounded-full flex items-center justify-center mr-3">
-                      <span className="text-deep-navy font-semibold">P</span>
-                    </div>
-                    <div>
-                      <p className="font-semibold text-deep-navy">Priya Subramanian</p>
-                      <p className="text-gray-500 text-sm">Engagement Ceremony</p>
+                    <p className="text-gray-700 mb-4 leading-relaxed">
+                      "{review.text}"
+                    </p>
+                    <div className="flex items-center">
+                      <div className="w-10 h-10 bg-champagne rounded-full flex items-center justify-center mr-3">
+                        <span className="text-deep-navy font-semibold">{review.author.charAt(0)}</span>
+                      </div>
+                      <div>
+                        <p className="font-semibold text-deep-navy">{review.author}</p>
+                        <p className="text-gray-500 text-sm">{review.event}</p>
+                      </div>
                     </div>
                   </div>
-                </div>
-                
-                <div className="flex-shrink-0 w-80 bg-white rounded-xl p-6 premium-shadow">
-                  <div className="flex items-center mb-4">
-                    <div className="flex text-yellow-400 text-lg mr-3">★★★★★</div>
-                    <span className="text-gray-600 text-sm">5/5</span>
-                  </div>
-                  <p className="text-gray-700 mb-4 leading-relaxed">
-                    "YGR Function Hall exceeded our expectations for our corporate event. The professional service, delicious food, and beautiful venue made it a memorable occasion. Chef Dharuman's attention to detail is remarkable!"
-                  </p>
-                  <div className="flex items-center">
-                    <div className="w-10 h-10 bg-champagne rounded-full flex items-center justify-center mr-3">
-                      <span className="text-deep-navy font-semibold">A</span>
-                    </div>
-                    <div>
-                      <p className="font-semibold text-deep-navy">Arun Natarajan</p>
-                      <p className="text-gray-500 text-sm">Corporate Event</p>
-                    </div>
-                  </div>
-                </div>
-                
-                <div className="flex-shrink-0 w-80 bg-white rounded-xl p-6 premium-shadow">
-                  <div className="flex items-center mb-4">
-                    <div className="flex text-yellow-400 text-lg mr-3">★★★★★</div>
-                    <span className="text-gray-600 text-sm">5/5</span>
-                  </div>
-                  <p className="text-gray-700 mb-4 leading-relaxed">
-                    "Amazing experience for our son's naming ceremony! The traditional South Indian breakfast was prepared to perfection. The hall was beautifully decorated and the service was exceptional. Thank you YGR team!"
-                  </p>
-                  <div className="flex items-center">
-                    <div className="w-10 h-10 bg-champagne rounded-full flex items-center justify-center mr-3">
-                      <span className="text-deep-navy font-semibold">M</span>
-                    </div>
-                    <div>
-                      <p className="font-semibold text-deep-navy">Meera Shankar</p>
-                      <p className="text-gray-500 text-sm">Naming Ceremony</p>
-                    </div>
-                  </div>
-                </div>
-                
-                <div className="flex-shrink-0 w-80 bg-white rounded-xl p-6 premium-shadow">
-                  <div className="flex items-center mb-4">
-                    <div className="flex text-yellow-400 text-lg mr-3">★★★★★</div>
-                    <span className="text-gray-600 text-sm">5/5</span>
-                  </div>
-                  <p className="text-gray-700 mb-4 leading-relaxed">
-                    "YGR Function Hall made our anniversary celebration truly special. The authentic Chettinad cuisine was outstanding, and Chef Dharuman's personal touch made all the difference. We'll definitely choose YGR for future events!"
-                  </p>
-                  <div className="flex items-center">
-                    <div className="w-10 h-10 bg-champagne rounded-full flex items-center justify-center mr-3">
-                      <span className="text-deep-navy font-semibold">V</span>
-                    </div>
-                    <div>
-                      <p className="font-semibold text-deep-navy">Venkat Krishnan</p>
-                      <p className="text-gray-500 text-sm">Anniversary Celebration</p>
-                    </div>
-                  </div>
-                </div>
-                
-                <div className="flex-shrink-0 w-80 bg-white rounded-xl p-6 premium-shadow">
-                  <div className="flex items-center mb-4">
-                    <div className="flex text-yellow-400 text-lg mr-3">★★★★★</div>
-                    <span className="text-gray-600 text-sm">5/5</span>
-                  </div>
-                  <p className="text-gray-700 mb-4 leading-relaxed">
-                    "Fantastic venue for our family reunion! The spacious hall accommodated all our relatives comfortably. The multi-cuisine options from YGR Caterings satisfied everyone's preferences. Professional service throughout!"
-                  </p>
-                  <div className="flex items-center">
-                    <div className="w-10 h-10 bg-champagne rounded-full flex items-center justify-center mr-3">
-                      <span className="text-deep-navy font-semibold">S</span>
-                    </div>
-                    <div>
-                      <p className="font-semibold text-deep-navy">Sujatha Raman</p>
-                      <p className="text-gray-500 text-sm">Family Reunion</p>
-                    </div>
-                  </div>
-                </div>
+                ))}
               </div>
               
-              {/* Scroll Indicators */}
-              <div className="flex justify-center mt-8">
-                <div className="flex items-center gap-4 bg-champagne bg-opacity-20 px-6 py-3 rounded-full">
-                  <span className="text-champagne font-semibold text-lg">← Scroll to read more reviews →</span>
-                </div>
+              {/* Carousel Dots */}
+              <div className="flex justify-center mt-8 gap-2">
+                {reviews.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => goToReview(index)}
+                    className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                      index === currentReviewIndex 
+                        ? 'bg-champagne scale-125' 
+                        : 'bg-gray-300 hover:bg-gray-400'
+                    }`}
+                    data-testid={`review-dot-${index}`}
+                  />
+                ))}
               </div>
             </div>
             
