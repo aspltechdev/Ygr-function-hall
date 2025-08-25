@@ -35,23 +35,23 @@ export default function AboutSection() {
                 Experience the difference that true luxury makes. At YGR Function Hall, your celebration becomes 
                 a masterpiece of elegance, sophistication, and unforgettable memories.
               </p>
-              <div className="flex justify-center">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl">
-                  <div className="flex flex-col items-center justify-center text-center p-6 bg-white rounded-lg premium-shadow border border-pearl-gray hover:shadow-xl transition-shadow duration-300 min-h-[120px]">
-                    <div className="text-4xl font-bold text-deep-navy mb-2 leading-none" data-testid="stat-years">15+</div>
-                    <div className="text-sm text-navy-light font-medium text-center leading-tight">Years<br />Excellence</div>
+              <div className="flex justify-center w-full">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                  <div className="flex flex-col items-center justify-center text-center p-4 bg-white rounded-lg premium-shadow border border-pearl-gray hover:shadow-xl transition-shadow duration-300 min-h-[100px] w-full">
+                    <div className="text-2xl md:text-3xl font-bold text-deep-navy mb-1 leading-none" data-testid="stat-years">15+</div>
+                    <div className="text-xs text-navy-light font-medium text-center leading-tight">Years<br />Excellence</div>
                   </div>
-                  <div className="flex flex-col items-center justify-center text-center p-6 bg-white rounded-lg premium-shadow border border-pearl-gray hover:shadow-xl transition-shadow duration-300 min-h-[120px]">
-                    <div className="text-4xl font-bold text-deep-navy mb-2 leading-none" data-testid="stat-events">2500+</div>
-                    <div className="text-sm text-navy-light font-medium text-center leading-tight">Premium<br />Events</div>
+                  <div className="flex flex-col items-center justify-center text-center p-4 bg-white rounded-lg premium-shadow border border-pearl-gray hover:shadow-xl transition-shadow duration-300 min-h-[100px] w-full">
+                    <div className="text-2xl md:text-3xl font-bold text-deep-navy mb-1 leading-none" data-testid="stat-events">2500+</div>
+                    <div className="text-xs text-navy-light font-medium text-center leading-tight">Premium<br />Events</div>
                   </div>
-                  <div className="flex flex-col items-center justify-center text-center p-6 bg-white rounded-lg premium-shadow border border-pearl-gray hover:shadow-xl transition-shadow duration-300 min-h-[120px]">
-                    <div className="text-4xl font-bold text-deep-navy mb-2 leading-none" data-testid="stat-satisfaction">98%</div>
-                    <div className="text-sm text-navy-light font-medium text-center leading-tight">Client<br />Satisfaction</div>
+                  <div className="flex flex-col items-center justify-center text-center p-4 bg-white rounded-lg premium-shadow border border-pearl-gray hover:shadow-xl transition-shadow duration-300 min-h-[100px] w-full">
+                    <div className="text-2xl md:text-3xl font-bold text-deep-navy mb-1 leading-none" data-testid="stat-satisfaction">98%</div>
+                    <div className="text-xs text-navy-light font-medium text-center leading-tight">Client<br />Satisfaction</div>
                   </div>
-                  <div className="flex flex-col items-center justify-center text-center p-6 bg-white rounded-lg premium-shadow border border-pearl-gray hover:shadow-xl transition-shadow duration-300 min-h-[120px]">
-                    <div className="text-4xl font-bold text-deep-navy mb-2 leading-none" data-testid="stat-capacity">500+</div>
-                    <div className="text-sm text-navy-light font-medium text-center leading-tight">Guest<br />Capacity</div>
+                  <div className="flex flex-col items-center justify-center text-center p-4 bg-white rounded-lg premium-shadow border border-pearl-gray hover:shadow-xl transition-shadow duration-300 min-h-[100px] w-full">
+                    <div className="text-2xl md:text-3xl font-bold text-deep-navy mb-1 leading-none" data-testid="stat-capacity">500+</div>
+                    <div className="text-xs text-navy-light font-medium text-center leading-tight">Guest<br />Capacity</div>
                   </div>
                 </div>
               </div>
