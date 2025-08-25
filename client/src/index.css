@@ -157,3 +157,24 @@
     border-image: linear-gradient(45deg, var(--champagne), var(--warm-gold)) 1;
   }
 }
+
+/* Scrollbar hiding and horizontal scroll functionality */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Ensure horizontal scroll works properly */
+.overflow-x-auto {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll-smooth {
+  scroll-behavior: smooth;
+}

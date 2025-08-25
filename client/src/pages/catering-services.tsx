@@ -455,7 +455,7 @@ export default function CateringServices() {
             
             {/* Scrollable Reviews Container */}
             <div className="relative">
-              <div className="flex gap-6 overflow-x-auto pb-6 scrollbar-hide" style={{scrollbarWidth: 'none', msOverflowStyle: 'none'}}>
+              <div className="flex gap-6 overflow-x-auto pb-6 scroll-smooth scrollbar-hide" style={{WebkitOverflowScrolling: 'touch'}}>
                 <div className="flex-shrink-0 w-80 bg-white rounded-xl p-6 premium-shadow">
                   <div className="flex items-center mb-4">
                     <div className="flex text-yellow-400 text-lg mr-3">★★★★★</div>
@@ -573,11 +573,8 @@ export default function CateringServices() {
               
               {/* Scroll Indicators */}
               <div className="flex justify-center mt-8">
-                <div className="flex items-center gap-4 text-champagne">
-                  <span className="text-sm font-medium">Swipe to read more reviews</span>
-                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
-                  </svg>
+                <div className="flex items-center gap-4 bg-champagne bg-opacity-20 px-6 py-3 rounded-full">
+                  <span className="text-champagne font-semibold text-lg">← Scroll to read more reviews →</span>
                 </div>
               </div>
             </div>
