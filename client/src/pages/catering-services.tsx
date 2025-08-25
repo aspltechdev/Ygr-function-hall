@@ -4,6 +4,7 @@ import { Calendar, ChefHat, Users, Star, Clock, CheckCircle } from "lucide-react
 import cateringImage1 from "@assets/1000318829_1755663069066.jpg";
 import cateringImage2 from "@assets/1000330282_1755663069069.jpg";
 import cateringImage3 from "@assets/1000359253_1755663069071.jpg";
+import founderPhoto from "@assets/122006950_10213837060439488_7438968207246365277_n_1756146913654.jpg";
 
 export default function CateringServices() {
   const scrollToContact = () => {
@@ -177,15 +178,27 @@ export default function CateringServices() {
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 mb-16">
               <div className="lg:col-span-2 space-y-8">
                 <div className="bg-black bg-opacity-30 p-8 rounded-xl border border-champagne">
-                  <h3 className="text-3xl md:text-4xl font-playfair font-bold mb-4 text-champagne" data-testid="founder-name">
-                    Dharuman H
-                  </h3>
-                  <p className="text-xl text-cream mb-2" data-testid="founder-title">
-                    Founder & CEO, YGR Group
-                  </p>
-                  <p className="text-lg text-champagne mb-6" data-testid="founder-designation">
-                    Celebrity Chef • மாநிலச் செயலாளர் (Samiyal Kalangarkal Ani)
-                  </p>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center mb-8">
+                    <div className="md:col-span-2">
+                      <h3 className="text-3xl md:text-4xl font-playfair font-bold mb-4 text-champagne" data-testid="founder-name">
+                        Dharuman H
+                      </h3>
+                      <p className="text-xl text-cream mb-2" data-testid="founder-title">
+                        Founder & CEO, YGR Group
+                      </p>
+                      <p className="text-lg text-champagne mb-4" data-testid="founder-designation">
+                        Celebrity Chef • மாநிலச் செயலாளர் (Samiyal Kalangarkal Ani)
+                      </p>
+                    </div>
+                    <div className="flex justify-center">
+                      <img 
+                        src={founderPhoto} 
+                        alt="Chef Dharuman H - Founder & CEO of YGR Group"
+                        className="w-48 h-48 object-cover rounded-full border-4 border-champagne premium-shadow"
+                        data-testid="founder-photo"
+                      />
+                    </div>
+                  </div>
                   
                   <div className="space-y-6 text-cream-light">
                     <p className="text-lg leading-relaxed" data-testid="story-paragraph-1">
