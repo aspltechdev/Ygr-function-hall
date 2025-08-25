@@ -50,7 +50,7 @@
   
   --font-playfair: 'Playfair Display', serif;
   --font-poppins: 'Poppins', sans-serif;
-  --font-cinzel: 'Cinzel', serif;
+  --font-cinzel: 'Cinzel', 'Trajan Pro', 'Times New Roman', serif;
 }
 
 .dark {

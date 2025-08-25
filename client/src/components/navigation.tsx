@@ -34,7 +34,7 @@ export default function Navigation() {
     <nav className="bg-black text-white fixed w-full z-50 shadow-lg" data-testid="navigation">
       <div className="container mx-auto px-4 py-4 flex justify-between items-center">
         <div className="flex items-center" data-testid="logo">
-          <div className="flex flex-col text-center font-bold text-gold-400" style={{fontFamily: 'Cinzel', fontWeight: '700'}}>
+          <div className="flex flex-col text-center font-bold text-gold-400 font-cinzel" style={{fontWeight: '700'}}>
             <div className="text-3xl leading-tight">YGR</div>
             <div className="text-lg leading-tight">Function Hall</div>
           </div>
