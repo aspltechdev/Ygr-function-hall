@@ -1,5 +1,6 @@
 import Navigation from "../components/navigation";
 import Footer from "../components/footer";
+import SEO from "../components/seo";
 import { Calendar, ChefHat, Users, Star, Clock, CheckCircle } from "lucide-react";
 import cateringImage1 from "@assets/1000318829_1755663069066.jpg";
 import cateringImage2 from "@assets/1000330282_1755663069069.jpg";
@@ -74,8 +75,72 @@ export default function CateringServices() {
     }
   ];
 
+  const cateringSchema = {
+    "@context": "https://schema.org",
+    "@type": "FoodService",
+    "name": "YGR Catering Services",
+    "description": "Premium Tamil catering services in Coimbatore by celebrity Chef Dharuman. Authentic traditional cuisine for weddings, events, and celebrations.",
+    "url": "https://ygrfunctionhall.com/catering-services",
+    "telephone": "+91-97873-32953",
+    "email": "catering@ygrfunctionhall.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Coimbatore",
+      "addressRegion": "Tamil Nadu", 
+      "addressCountry": "IN"
+    },
+    "servesCuisine": ["Tamil", "South Indian", "Traditional Indian"],
+    "priceRange": "₹₹₹",
+    "chef": {
+      "@type": "Person",
+      "name": "Dharuman H",
+      "jobTitle": "Celebrity Chef & Founder",
+      "description": "Celebrity Chef and State Secretary of Samiyal Kalangarkal Ani, founder of YGR Group with expertise in traditional Tamil cuisine",
+      "sameAs": [
+        "https://www.facebook.com/chefdharuman",
+        "https://www.instagram.com/chefdharuman/",
+        "https://www.youtube.com/@yummygardenrestaurant8978/featured"
+      ]
+    },
+    "makesOffer": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Wedding Catering",
+          "description": "Complete Tamil wedding catering with traditional feast and ceremonial dishes"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service", 
+          "name": "Event Catering",
+          "description": "Professional catering services for corporate events, parties, and celebrations"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Traditional Tamil Cuisine",
+          "description": "Authentic Tamil dishes prepared using traditional recipes and premium ingredients"
+        }
+      }
+    ]
+  };
+
   return (
     <div className="luxury-gradient font-poppins">
+      <SEO
+        title="YGR Catering Services Coimbatore - Authentic Tamil Wedding Catering | Chef Dharuman"
+        description="YGR Catering Services - Premium Tamil catering in Coimbatore by celebrity Chef Dharuman. Authentic traditional cuisine for weddings, events & celebrations. Expert catering services in Tamil Nadu."
+        keywords="YGR catering services Coimbatore, Tamil catering Coimbatore, wedding catering Tamil Nadu, Chef Dharuman catering, authentic Tamil food catering, traditional South Indian catering, Coimbatore wedding caterers, Tamil wedding feast, event catering services, corporate catering Coimbatore, marriage catering Tamil Nadu, function catering services, traditional Tamil cuisine, South Indian catering, Coimbatore caterers, wedding food catering, Tamil feast catering, cultural event catering, authentic Indian catering, premium catering services"
+        ogTitle="YGR Catering Services - Authentic Tamil Wedding Catering by Chef Dharuman"
+        ogDescription="Experience authentic Tamil catering by celebrity Chef Dharuman in Coimbatore. Premium traditional cuisine for weddings, events, and celebrations. Expert catering services across Tamil Nadu."
+        canonicalUrl="https://ygrfunctionhall.com/catering-services"
+        schema={cateringSchema}
+      />
       <Navigation />
       
       {/* Hero Section */}
