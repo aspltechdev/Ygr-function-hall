@@ -1,18 +1,20 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { insertBookingInquirySchema, type InsertBookingInquiry } from "@shared/schema";
+import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { Send, Phone, MessageCircle } from "lucide-react";
+import { Send } from "lucide-react";
 
 export default function BookingSection() {
   const { toast } = useToast();
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const queryClient = useQueryClient();
 
   const form = useForm<InsertBookingInquiry>({
     resolver: zodResolver(insertBookingInquirySchema),
@@ -28,13 +30,30 @@ export default function BookingSection() {
     }
   });
 
+  const createBookingInquiry = useMutation({
+    mutationFn: async (data: InsertBookingInquiry) => {
+      const response = await apiRequest("POST", "/api/booking-inquiries", data);
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Inquiry Sent Successfully!",
+        description: "Thank you for your inquiry. We will contact you within 24 hours.",
+      });
+      form.reset();
+      queryClient.invalidateQueries({ queryKey: ["/api/booking-inquiries"] });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to send inquiry. Please try again.",
+        variant: "destructive",
+      });
+    }
+  });
+
   const onSubmit = (data: InsertBookingInquiry) => {
-    // Since this is a static site, we'll show contact information instead
-    setIsSubmitted(true);
-    toast({
-      title: "Form Ready!",
-      description: "Please contact us directly via WhatsApp or phone for booking.",
-    });
+    createBookingInquiry.mutate(data);
   };
 
 
@@ -232,55 +251,21 @@ export default function BookingSection() {
                     )}
                   />
                   
-                  {!isSubmitted ? (
-                    <Button 
-                      type="submit" 
-                      className="w-full bg-gold-500 hover:bg-gold-600 text-black font-semibold"
-                      data-testid="button-submit-inquiry"
-                    >
-                      <Send className="w-4 h-4 mr-2" />
-                      View Contact Information
-                    </Button>
-                  ) : (
-                    <div className="space-y-4">
-                      <div className="bg-gold-100 border border-gold-400 text-gold-800 px-4 py-3 rounded">
-                        <h4 className="font-semibold">Ready to Book? Contact Us Directly!</h4>
-                        <p className="text-sm">Based on your event details, please reach out to us:</p>
-                      </div>
-                      
-                      <div className="grid gap-3">
-                        <a 
-                          href="https://wa.me/919787332953?text=Hi, I'm interested in booking YGR Function Hall for my event"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white px-4 py-3 rounded-lg transition-colors"
-                          data-testid="button-whatsapp-contact"
-                        >
-                          <MessageCircle size={18} />
-                          WhatsApp: +91 97873 32953
-                        </a>
-                        
-                        <a 
-                          href="tel:+919787332953"
-                          className="flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-600 text-black px-4 py-3 rounded-lg transition-colors"
-                          data-testid="button-phone-contact"
-                        >
-                          <Phone size={18} />
-                          Call: +91 97873 32953
-                        </a>
-                      </div>
-                      
-                      <Button 
-                        type="button"
-                        variant="outline"
-                        className="w-full border-gold-500 text-gold-400 hover:bg-gold-500 hover:text-black"
-                        onClick={() => setIsSubmitted(false)}
-                        data-testid="button-new-inquiry"
-                      >
-                        Start New Inquiry
-                      </Button>
-                    </div>
-                  )}
+                  <Button 
+                    type="submit" 
+                    className="w-full bg-gold-500 hover:bg-gold-600 text-black font-semibold"
+                    disabled={createBookingInquiry.isPending}
+                    data-testid="button-submit-inquiry"
+                  >
+                    {createBookingInquiry.isPending ? (
+                      "Sending..."
+                    ) : (
+                      <>
+                        <Send className="w-4 h-4 mr-2" />
+                        Send Inquiry
+                      </>
+                    )}
+                  </Button>
                 </form>
               </Form>
             </div>

@@ -18,12 +18,6 @@ try {
   const distPublicPath = path.resolve('dist', 'public');
   const distPath = path.resolve('dist');
   
-  // Clean any existing dist files first
-  if (fs.existsSync(distPath)) {
-    console.log('🧹 Cleaning existing dist directory...');
-    fs.rmSync(distPath, { recursive: true, force: true });
-  }
-  
   // Try building with static-optimized config first
   try {
     console.log('📦 Building application with static configuration...');
