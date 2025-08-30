@@ -26,7 +26,11 @@ if (process.env.NODE_ENV === "production") {
 } else {
   // Development mode - just API endpoints
   app.get("/", (req, res) => {
-    res.json({ message: "YGR Function Hall API Server is running" });
+    res.json({ 
+      message: "YGR Function Hall API Server is running",
+      frontend: "Please access the frontend at the correct development URL",
+      api: `http://localhost:${PORT}/api`
+    });
   });
 }
 
