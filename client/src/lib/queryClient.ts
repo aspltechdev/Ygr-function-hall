@@ -9,52 +9,30 @@ export const queryClient = new QueryClient({
   },
 });
 
-// API base URL
-const API_BASE = process.env.NODE_ENV === 'production' 
-  ? '/api' 
-  : 'http://localhost:5000/api';
-
-// Generic API request function
-export async function apiRequest(endpoint: string, options: RequestInit = {}) {
-  const url = `${API_BASE}${endpoint}`;
-  
-  const config: RequestInit = {
-    headers: {
-      'Content-Type': 'application/json',
-      ...options.headers,
-    },
-    ...options,
-  };
-
-  const response = await fetch(url, config);
-  
-  if (!response.ok) {
-    const error = await response.json().catch(() => ({
-      message: `HTTP ${response.status}: ${response.statusText}`
-    }));
-    throw new Error(error.message || 'API request failed');
-  }
-
-  return response.json();
-}
-
-// Booking inquiry API functions
+// Static version - no server API needed
 export const bookingApi = {
-  create: (data: any) => 
-    apiRequest('/booking-inquiries', {
-      method: 'POST',
-      body: JSON.stringify(data),
-    }),
-    
-  getAll: () => 
-    apiRequest('/booking-inquiries'),
-    
-  getById: (id: string) => 
-    apiRequest(`/booking-inquiries/${id}`),
-    
-  updateStatus: (id: string, status: string) => 
-    apiRequest(`/booking-inquiries/${id}/status`, {
-      method: 'PATCH',
-      body: JSON.stringify({ status }),
-    }),
+  create: async (data: any) => {
+    // Static version - just return success message
+    console.log('Booking inquiry submitted (static mode):', data);
+    return { 
+      success: true, 
+      message: 'Thank you for your inquiry! We will contact you soon.',
+      data: { id: 'static-' + Date.now(), ...data }
+    };
+  },
+  
+  getAll: async () => {
+    // Static version - return empty array
+    return { success: true, data: [] };
+  },
+  
+  getById: async (id: string) => {
+    // Static version - return null
+    return { success: false, data: null };
+  },
+  
+  updateStatus: async (id: string, status: string) => {
+    // Static version - return success
+    return { success: true, message: 'Status updated' };
+  },
 };
