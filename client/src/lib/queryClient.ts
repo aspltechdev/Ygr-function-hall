@@ -9,30 +9,45 @@ export const queryClient = new QueryClient({
   },
 });
 
-// Static version - no server API needed
+// API helper function for making requests
+async function apiRequest(url: string, options: RequestInit = {}) {
+  const response = await fetch(url, {
+    headers: {
+      'Content-Type': 'application/json',
+      ...options.headers,
+    },
+    ...options,
+  });
+  
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({ error: 'Request failed' }));
+    throw new Error(errorData.error || `HTTP ${response.status}`);
+  }
+  
+  return response.json();
+}
+
+// Booking API with real server endpoints
 export const bookingApi = {
   create: async (data: any) => {
-    // Static version - just return success message
-    console.log('Booking inquiry submitted (static mode):', data);
-    return { 
-      success: true, 
-      message: 'Thank you for your inquiry! We will contact you soon.',
-      data: { id: 'static-' + Date.now(), ...data }
-    };
+    return apiRequest('/api/booking-inquiries', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
   },
   
   getAll: async () => {
-    // Static version - return empty array
-    return { success: true, data: [] };
+    return apiRequest('/api/booking-inquiries');
   },
   
   getById: async (id: string) => {
-    // Static version - return null
-    return { success: false, data: null };
+    return apiRequest(`/api/booking-inquiries/${id}`);
   },
   
   updateStatus: async (id: string, status: string) => {
-    // Static version - return success
-    return { success: true, message: 'Status updated' };
+    return apiRequest(`/api/booking-inquiries/${id}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    });
   },
 };
