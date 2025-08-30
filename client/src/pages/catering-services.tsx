@@ -19,6 +19,21 @@ export default function CateringServices() {
     }
   };
 
+  const scrollToMenuCategory = (categoryIndex: number) => {
+    const element = document.getElementById(`menu-category-${categoryIndex}`);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
+  const handleMenuItemClick = (categoryIndex: number, itemIndex: number, itemName: string) => {
+    // First scroll to the category
+    scrollToMenuCategory(categoryIndex);
+    
+    // You could extend this to show detailed information about the specific item
+    console.log(`Clicked on ${itemName} from category ${categoryIndex}`);
+  };
+
   const reviews = [
     {
       text: "Chef Dharuman and his team made our wedding reception absolutely perfect! The traditional Tamil menu was exceptional, and every guest complimented the authentic flavors. YGR Function Hall provided everything we needed for our dream celebration.",
@@ -576,23 +591,50 @@ export default function CateringServices() {
             <p className="text-xl text-navy-light max-w-4xl mx-auto leading-relaxed" data-testid="menu-subtitle">
               Authentic Tamil flavors prepared with traditional recipes and premium ingredients
             </p>
+            
+            {/* Menu Navigation */}
+            <div className="mt-12 mb-8">
+              <div className="flex flex-wrap justify-center gap-4">
+                {menuCategories.map((category, index) => (
+                  <button
+                    key={index}
+                    onClick={() => scrollToMenuCategory(index)}
+                    className="bg-champagne hover:bg-champagne-dark text-deep-navy px-6 py-3 rounded-lg font-semibold transition-all duration-300 hover:scale-105 premium-shadow"
+                    data-testid={`menu-nav-${index}`}
+                  >
+                    {category.title}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {menuCategories.map((category, index) => (
               <div 
                 key={index}
+                id={`menu-category-${index}`}
                 className="bg-white p-8 rounded-xl premium-shadow"
                 data-testid={`menu-category-${index}`}
               >
-                <h3 className="text-2xl font-playfair font-semibold mb-6 text-deep-navy text-center" data-testid={`category-title-${index}`}>
+                <button
+                  onClick={() => scrollToMenuCategory(index)}
+                  className="text-2xl font-playfair font-semibold mb-6 text-deep-navy text-center w-full hover:text-champagne transition-colors duration-300 cursor-pointer"
+                  data-testid={`category-title-${index}`}
+                >
                   {category.title}
-                </h3>
+                </button>
                 <ul className="space-y-3">
                   {category.items.map((item, itemIndex) => (
-                    <li key={itemIndex} className="flex items-center text-navy-light" data-testid={`menu-item-${index}-${itemIndex}`}>
-                      <CheckCircle className="w-5 h-5 text-champagne mr-3 flex-shrink-0" />
-                      {item}
+                    <li key={itemIndex} className="flex items-center" data-testid={`menu-item-${index}-${itemIndex}`}>
+                      <button
+                        onClick={() => handleMenuItemClick(index, itemIndex, item)}
+                        className="flex items-center text-navy-light hover:text-deep-navy w-full text-left p-2 rounded-lg hover:bg-champagne-light transition-all duration-300 cursor-pointer group"
+                        data-testid={`menu-item-button-${index}-${itemIndex}`}
+                      >
+                        <CheckCircle className="w-5 h-5 text-champagne mr-3 flex-shrink-0 group-hover:text-deep-navy transition-colors duration-300" />
+                        <span className="group-hover:font-medium transition-all duration-300">{item}</span>
+                      </button>
                     </li>
                   ))}
                 </ul>
