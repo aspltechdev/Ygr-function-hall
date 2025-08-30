@@ -3,8 +3,8 @@ import { spawn } from "child_process";
 
 console.log("🚀 Starting YGR Function Hall static development server...");
 
-// Start Vite dev server from root directory with correct config
-const viteProcess = spawn('npx', ['vite', '--config', 'vite.config.ts', '--host', '0.0.0.0', '--port', '5000', '--strictPort'], {
+// Start Vite dev server with development config that allows all hosts
+const viteProcess = spawn('npx', ['vite', '--config', 'vite.config.dev.ts', '--host', '0.0.0.0', '--port', '5000', '--strictPort'], {
   cwd: process.cwd(),
   stdio: 'inherit',
   env: {
