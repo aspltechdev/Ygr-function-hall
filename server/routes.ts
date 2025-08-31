@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { IStorage } from "./storage.js";
-import { createBookingInquirySchema } from "../shared/schema.js";
+import { IStorage } from "./storage.ts";
+import { createBookingInquirySchema } from "../shared/schema.ts";
 
 export function createRouter(storage: IStorage) {
   const router = Router();

@@ -3,8 +3,8 @@ import cors from "cors";
 import { fileURLToPath } from "url";
 import path from "path";
 import fs from "fs";
-import { MemStorage } from "./storage.js";
-import { createRouter } from "./routes.js";
+import { MemStorage } from "./storage.ts";
+import { createRouter } from "./routes.ts";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();

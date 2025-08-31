@@ -1,4 +1,4 @@
-import { BookingInquiry, InsertBookingInquiry, User, InsertUser } from "../shared/schema.js";
+import { BookingInquiry, InsertBookingInquiry, User, InsertUser } from "../shared/schema.ts";
 
 // Storage interface for all CRUD operations
 export interface IStorage {
