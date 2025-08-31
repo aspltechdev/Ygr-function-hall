@@ -1,62 +1,29 @@
-import express from 'express';
-import cors from 'cors';
-import path from 'path';
-import { fileURLToPath } from 'url';
-import { spawn } from 'child_process';
+// For development, we just run Vite directly since this is primarily a frontend React app
+// The Express server will be added later when backend functionality is needed
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+import { exec } from 'child_process';
 
-const app = express();
-const PORT = 3001;
+console.log('Starting YGR Function Hall website...');
+console.log('Running Vite development server on port 5000');
 
-// Middleware
-app.use(cors());
-app.use(express.json());
+// Run Vite dev server
+const viteCommand = 'npx vite --host 0.0.0.0 --port 5000';
+const viteProcess = exec(viteCommand, { cwd: process.cwd() });
 
-// Health check endpoint
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', message: 'YGR Function Hall API is running' });
+viteProcess.stdout?.on('data', (data) => {
+  console.log(data.toString());
 });
 
-// API routes placeholder
-app.get('/api/bookings', (req, res) => {
-  res.json({ bookings: [] });
+viteProcess.stderr?.on('data', (data) => {
+  console.error(data.toString());
 });
 
-// In development, let Vite handle the frontend
-if (process.env.NODE_ENV === 'production') {
-  // Serve static files from the client build
-  app.use(express.static(path.join(__dirname, '../dist/public')));
-  
-  // Handle React routing - send all non-API requests to index.html
-  app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, '../dist/public/index.html'));
-  });
-}
+viteProcess.on('close', (code) => {
+  console.log(`Vite process exited with code ${code}`);
+});
 
-app.listen(PORT, () => {
-  console.log(`YGR Function Hall server running on port ${PORT}`);
-  
-  if (process.env.NODE_ENV === 'development') {
-    console.log('Starting Vite dev server...');
-    
-    // Start Vite dev server on port 5000
-    const viteProcess = spawn('npx', ['vite', '--host', '0.0.0.0', '--port', '5000'], {
-      cwd: path.join(__dirname, '..'),
-      stdio: 'inherit'
-    });
-    
-    viteProcess.on('error', (err) => {
-      console.error('Failed to start Vite dev server:', err);
-    });
-    
-    // Handle cleanup
-    process.on('SIGINT', () => {
-      viteProcess.kill();
-      process.exit();
-    });
-    
-    console.log('Frontend will be available at http://localhost:5000');
-  }
+// Handle cleanup
+process.on('SIGINT', () => {
+  viteProcess.kill();
+  process.exit();
 });
