@@ -41,10 +41,14 @@ app.listen(PORT, () => {
   if (process.env.NODE_ENV === 'development') {
     console.log('Starting Vite dev server...');
     
-    // Start Vite dev server on port 5000
-    const viteProcess = spawn('npx', ['vite', '--host', '0.0.0.0', '--port', '5000'], {
+    // Start Vite dev server on port 5000 with allowed hosts
+    const viteProcess = spawn('npx', ['vite', '--host', '0.0.0.0', '--port', '5000', '--config', 'vite.dev.config.ts'], {
       cwd: path.join(__dirname, '..'),
-      stdio: 'inherit'
+      stdio: 'inherit',
+      env: { 
+        ...process.env, 
+        VITE_ALLOWED_HOSTS: 'all'
+      }
     });
     
     viteProcess.on('error', (err) => {
