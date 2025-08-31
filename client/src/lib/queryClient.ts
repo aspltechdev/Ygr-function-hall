@@ -9,6 +9,22 @@ export const queryClient = new QueryClient({
   },
 });
 
-// Note: This is now a frontend-only application
-// For booking inquiries, users are directed to WhatsApp and direct phone contact
-// No backend API calls are needed
+// API request function for mutations
+export async function apiRequest(path: string, options: RequestInit = {}) {
+  const url = path.startsWith("http") ? path : `${window.location.origin}${path}`;
+  
+  const response = await fetch(url, {
+    headers: {
+      "Content-Type": "application/json",
+      ...options.headers,
+    },
+    ...options,
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({ error: "Request failed" }));
+    throw new Error(errorData.error || `HTTP ${response.status}`);
+  }
+
+  return response.json();
+}
