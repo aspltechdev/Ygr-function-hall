@@ -45,7 +45,8 @@ async function setupServing() {
       const vite = await createServer({
         server: { middlewareMode: true },
         appType: "spa",
-        root: path.resolve(__dirname, "..", "client"),
+        root: path.resolve(__dirname, ".."),
+        configFile: path.resolve(__dirname, "..", "vite.config.ts"),
       });
       
       app.use(vite.ssrFixStacktrace);
