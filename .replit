@@ -7,7 +7,7 @@ channel = "stable-24_05"
 
 [deployment]
 deploymentTarget = "static"
-build = ["sh", "-c", "npx vite build"]
+build = ["npm", "run", "build"]
 publicDir = "dist"
 
 [env]
