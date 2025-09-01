@@ -1,24 +1,39 @@
-import { z } from 'zod';
+import { sql } from "drizzle-orm";
+import { pgTable, text, varchar, integer, timestamp } from "drizzle-orm/pg-core";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod";
 
-// Booking inquiry schema
-export const bookingInquirySchema = z.object({
-  id: z.string(),
-  name: z.string().min(1, 'Name is required'),
-  email: z.string().email('Invalid email address'),
-  phone: z.string().min(10, 'Phone number must be at least 10 digits'),
-  eventType: z.string().min(1, 'Event type is required'),
-  eventDate: z.string().min(1, 'Event date is required'),
-  guestCount: z.number().min(1, 'Guest count must be at least 1'),
-  message: z.string().optional(),
-  createdAt: z.date().default(() => new Date()),
+export const bookingInquiries = pgTable("booking_inquiries", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  firstName: text("first_name").notNull(),
+  lastName: text("last_name").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone").notNull(),
+  eventDate: text("event_date").notNull(),
+  eventType: text("event_type").notNull(),
+  guestCount: integer("guest_count").notNull(),
+  message: text("message"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-export type BookingInquiry = z.infer<typeof bookingInquirySchema>;
-
-// Insert schema for new bookings (excluding auto-generated fields)
-export const insertBookingInquirySchema = bookingInquirySchema.omit({ 
-  id: true, 
-  createdAt: true 
+export const insertBookingInquirySchema = createInsertSchema(bookingInquiries).omit({
+  id: true,
+  createdAt: true,
 });
 
 export type InsertBookingInquiry = z.infer<typeof insertBookingInquirySchema>;
+export type BookingInquiry = typeof bookingInquiries.$inferSelect;
+
+export const users = pgTable("users", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  username: text("username").notNull().unique(),
+  password: text("password").notNull(),
+});
+
+export const insertUserSchema = createInsertSchema(users).pick({
+  username: true,
+  password: true,
+});
+
+export type InsertUser = z.infer<typeof insertUserSchema>;
+export type User = typeof users.$inferSelect;

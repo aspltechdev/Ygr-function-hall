@@ -1,80 +1,273 @@
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { insertBookingInquirySchema, type InsertBookingInquiry } from "@shared/schema";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
+import { Send } from "lucide-react";
 
 export default function BookingSection() {
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  const form = useForm<InsertBookingInquiry>({
+    resolver: zodResolver(insertBookingInquirySchema),
+    defaultValues: {
+      firstName: "",
+      lastName: "",
+      email: "",
+      phone: "",
+      eventDate: "",
+      eventType: "",
+      guestCount: 0,
+      message: ""
+    }
+  });
+
+  const createBookingInquiry = useMutation({
+    mutationFn: async (data: InsertBookingInquiry) => {
+      const response = await apiRequest("POST", "/api/booking-inquiries", data);
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Inquiry Sent Successfully!",
+        description: "Thank you for your inquiry. We will contact you within 24 hours.",
+      });
+      form.reset();
+      queryClient.invalidateQueries({ queryKey: ["/api/booking-inquiries"] });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to send inquiry. Please try again.",
+        variant: "destructive",
+      });
+    }
+  });
+
+  const onSubmit = (data: InsertBookingInquiry) => {
+    createBookingInquiry.mutate(data);
+  };
+
+
   return (
     <section id="booking" className="py-20 bg-black text-white">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-4" data-testid="booking-title">
-            Contact <span className="text-gold-400">Us</span>
+            Book Your <span className="text-gold-400">Event</span>
           </h2>
           <div className="w-24 h-1 bg-gold-500 mx-auto mb-6"></div>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto" data-testid="booking-subtitle">
-            Get in touch with YGR Function Hall for your special event
+            Check availability and secure your date with YGR Function Hall
           </p>
         </div>
         
         <div className="max-w-4xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            {/* Contact Information */}
+            {/* Booking Form */}
             <div className="bg-gray-900 rounded-2xl p-8">
-              <h3 className="text-2xl font-playfair font-semibold mb-6 text-gold-400" data-testid="contact-info-title">
-                Contact Information
+              <h3 className="text-2xl font-playfair font-semibold mb-6 text-gold-400" data-testid="form-title">
+                Inquiry Form
               </h3>
               
-              <div className="space-y-6">
-                <div className="flex items-center space-x-4" data-testid="contact-phone">
-                  <div className="w-12 h-12 bg-gold-500 rounded-full flex items-center justify-center">
-                    <Phone className="w-6 h-6 text-black" />
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6" data-testid="booking-form">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="firstName"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-white">First Name</FormLabel>
+                          <FormControl>
+                            <Input 
+                              placeholder="Enter first name" 
+                              className="bg-gray-800 border-gray-700 text-white focus:ring-gold-500 focus:border-gold-500"
+                              data-testid="input-firstName"
+                              {...field} 
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    
+                    <FormField
+                      control={form.control}
+                      name="lastName"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-white">Last Name</FormLabel>
+                          <FormControl>
+                            <Input 
+                              placeholder="Enter last name" 
+                              className="bg-gray-800 border-gray-700 text-white focus:ring-gold-500 focus:border-gold-500"
+                              data-testid="input-lastName"
+                              {...field} 
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
                   </div>
-                  <div>
-                    <div className="font-semibold text-white">Phone</div>
-                    <div className="text-gold-400 font-bold">097873 32953</div>
+                  
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-white">Email Address</FormLabel>
+                        <FormControl>
+                          <Input 
+                            type="email"
+                            placeholder="Enter email address" 
+                            className="bg-gray-800 border-gray-700 text-white focus:ring-gold-500 focus:border-gold-500"
+                            data-testid="input-email"
+                            {...field} 
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  
+                  <FormField
+                    control={form.control}
+                    name="phone"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-white">Phone Number</FormLabel>
+                        <FormControl>
+                          <Input 
+                            type="tel"
+                            placeholder="Enter phone number" 
+                            className="bg-gray-800 border-gray-700 text-white focus:ring-gold-500 focus:border-gold-500"
+                            data-testid="input-phone"
+                            {...field} 
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="eventDate"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-white">Event Date</FormLabel>
+                          <FormControl>
+                            <Input 
+                              type="date"
+                              className="bg-gray-800 border-gray-700 text-white focus:ring-gold-500 focus:border-gold-500"
+                              data-testid="input-eventDate"
+                              {...field} 
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    
+                    <FormField
+                      control={form.control}
+                      name="eventType"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-white">Event Type</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                              <SelectTrigger className="bg-gray-800 border-gray-700 text-white focus:ring-gold-500 focus:border-gold-500" data-testid="select-eventType">
+                                <SelectValue placeholder="Select event type" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              <SelectItem value="wedding">Wedding</SelectItem>
+                              <SelectItem value="reception">Reception</SelectItem>
+                              <SelectItem value="corporate">Corporate Event</SelectItem>
+                              <SelectItem value="birthday">Birthday</SelectItem>
+                              <SelectItem value="engagement">Engagement</SelectItem>
+                              <SelectItem value="cultural">Cultural Program</SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
                   </div>
-                </div>
-
-                <div className="flex items-center space-x-4" data-testid="contact-email">
-                  <div className="w-12 h-12 bg-gold-500 rounded-full flex items-center justify-center">
-                    <Mail className="w-6 h-6 text-black" />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-white">Email</div>
-                    <div className="text-gold-400">info@ygrfunctionhall.com</div>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-4" data-testid="contact-location">
-                  <div className="w-12 h-12 bg-gold-500 rounded-full flex items-center justify-center">
-                    <MapPin className="w-6 h-6 text-black" />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-white">Location</div>
-                    <div className="text-gold-400">Coimbatore, Tamil Nadu</div>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-4" data-testid="contact-hours">
-                  <div className="w-12 h-12 bg-gold-500 rounded-full flex items-center justify-center">
-                    <Clock className="w-6 h-6 text-black" />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-white">Business Hours</div>
-                    <div className="text-gold-400">9:00 AM - 8:00 PM</div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-8 p-6 bg-gray-800 rounded-xl">
-                <h4 className="text-lg font-semibold text-gold-400 mb-3">Available Events</h4>
-                <div className="grid grid-cols-2 gap-2 text-sm text-gray-300">
-                  <div>• Weddings</div>
-                  <div>• Receptions</div>
-                  <div>• Corporate Events</div>
-                  <div>• Birthday Parties</div>
-                  <div>• Engagement</div>
-                  <div>• Cultural Programs</div>
-                </div>
-              </div>
+                  
+                  <FormField
+                    control={form.control}
+                    name="guestCount"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-white">Expected Guest Count</FormLabel>
+                        <FormControl>
+                          <Input 
+                            type="number"
+                            placeholder="Number of guests" 
+                            min="1"
+                            max="500"
+                            className="bg-gray-800 border-gray-700 text-white focus:ring-gold-500 focus:border-gold-500"
+                            data-testid="input-guestCount"
+                            {...field}
+                            onChange={(e) => field.onChange(parseInt(e.target.value) || 0)}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  
+                  <FormField
+                    control={form.control}
+                    name="message"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-white">Additional Requirements</FormLabel>
+                        <FormControl>
+                          <Textarea 
+                            placeholder="Tell us about your special requirements..."
+                            rows={4}
+                            className="bg-gray-800 border-gray-700 text-white focus:ring-gold-500 focus:border-gold-500"
+                            data-testid="textarea-message"
+                            {...field}
+                            value={field.value || ''}
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  
+                  <Button 
+                    type="submit" 
+                    className="w-full bg-gold-500 hover:bg-gold-600 text-black font-semibold"
+                    disabled={createBookingInquiry.isPending}
+                    data-testid="button-submit-inquiry"
+                  >
+                    {createBookingInquiry.isPending ? (
+                      "Sending..."
+                    ) : (
+                      <>
+                        <Send className="w-4 h-4 mr-2" />
+                        Send Inquiry
+                      </>
+                    )}
+                  </Button>
+                </form>
+              </Form>
             </div>
             
             {/* Quick Contact Options */}
@@ -95,8 +288,8 @@ export default function BookingSection() {
                       </svg>
                     </div>
                     <div>
-                      <div className="font-semibold">WhatsApp</div>
-                      <div className="text-sm opacity-80">Chat with us instantly</div>
+                      <div className="font-semibold">WhatsApp Booking</div>
+                      <div className="text-sm opacity-80">Instant response via WhatsApp</div>
                       <div className="text-sm font-bold">097873 32953</div>
                     </div>
                   </a>
@@ -112,20 +305,14 @@ export default function BookingSection() {
                       </svg>
                     </div>
                     <div>
-                      <div className="font-semibold text-black">Call Now</div>
-                      <div className="text-sm text-black opacity-80">Speak to our team</div>
+                      <div className="font-semibold text-black">Call Directly</div>
+                      <div className="text-sm text-black opacity-80">Speak to our booking team</div>
                       <div className="text-sm font-bold text-black">097873 32953</div>
                     </div>
                   </a>
-
-                  <div className="p-6 bg-gray-800 rounded-xl">
-                    <h4 className="font-semibold text-gold-400 mb-2">Visit Us</h4>
-                    <p className="text-sm text-gray-300">
-                      Experience our beautiful venue in person. Schedule a visit to see our facilities and discuss your event requirements.
-                    </p>
-                  </div>
                 </div>
               </div>
+              
             </div>
           </div>
         </div>
