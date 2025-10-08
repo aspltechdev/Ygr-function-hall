@@ -134,24 +134,6 @@ export default function CateringServices() {
     }
   ];
 
-  const packages = [
-    {
-      name: "Essential Package",
-      price: "₹350 per person",
-      features: ["Traditional 3-course meal", "Rice & bread varieties", "2 vegetable dishes", "Sambar & rasam", "Dessert & beverages"]
-    },
-    {
-      name: "Premium Package", 
-      price: "₹550 per person",
-      features: ["5-course gourmet meal", "Live cooking stations", "Mixed veg & non-veg items", "Premium dessert selection", "Welcome drinks included"]
-    },
-    {
-      name: "Luxury Package",
-      price: "₹750 per person", 
-      features: ["7-course royal feast", "Chef's special preparations", "Premium ingredients", "Customized menu options", "Professional service staff"]
-    }
-  ];
-
   const cateringSchema = {
     "@context": "https://schema.org",
     "@type": "FoodService",
@@ -693,53 +675,6 @@ export default function CateringServices() {
                 <p className="text-navy-light">Complete wedding catering with traditional ceremonies</p>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Pricing Packages */}
-      <section className="py-20 luxury-gradient">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-playfair font-bold mb-6 text-deep-navy" data-testid="pricing-title">
-              Catering <span className="text-champagne">Packages</span>
-            </h2>
-            <div className="w-32 h-1 bg-champagne mx-auto mb-8"></div>
-            <p className="text-xl text-navy-light max-w-4xl mx-auto leading-relaxed" data-testid="pricing-subtitle">
-              Choose from our carefully crafted packages designed to suit every celebration and budget
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {packages.map((pkg, index) => (
-              <div 
-                key={index}
-                className={`bg-white p-8 rounded-xl premium-shadow text-center ${index === 1 ? 'scale-105 border-2 border-champagne' : ''}`}
-                data-testid={`package-${index}`}
-              >
-                <h3 className="text-2xl font-playfair font-bold mb-4 text-deep-navy" data-testid={`package-name-${index}`}>
-                  {pkg.name}
-                </h3>
-                <div className="text-3xl font-bold text-champagne mb-6" data-testid={`package-price-${index}`}>
-                  {pkg.price}
-                </div>
-                <ul className="space-y-3 mb-8">
-                  {pkg.features.map((feature, featureIndex) => (
-                    <li key={featureIndex} className="flex items-center text-navy-light" data-testid={`package-feature-${index}-${featureIndex}`}>
-                      <CheckCircle className="w-5 h-5 text-champagne mr-3 flex-shrink-0" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <button 
-                  onClick={scrollToContact}
-                  className="w-full bg-champagne hover:bg-champagne-dark text-deep-navy py-3 rounded-lg font-semibold transition-colors duration-300"
-                  data-testid={`package-button-${index}`}
-                >
-                  Choose Package
-                </button>
-              </div>
-            ))}
           </div>
         </div>
       </section>

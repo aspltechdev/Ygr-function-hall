@@ -7,7 +7,6 @@ import FacilitiesSection from "../components/facilities-section";
 import GallerySection from "../components/gallery-section";
 import EventMoments from "../components/event-moments";
 import EventsSection from "../components/events-section";
-import PricingSection from "../components/pricing-section";
 import BookingSection from "../components/booking-section";
 import TestimonialsSection from "../components/testimonials-section";
 import ContactSection from "../components/contact-section";
@@ -108,7 +107,6 @@ export default function Home() {
       <GallerySection />
       <EventMoments />
       <EventsSection />
-      <PricingSection />
       <BookingSection />
       <TestimonialsSection />
       <ContactSection />
