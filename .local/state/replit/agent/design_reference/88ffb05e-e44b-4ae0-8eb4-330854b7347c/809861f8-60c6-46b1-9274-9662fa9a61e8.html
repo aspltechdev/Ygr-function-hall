@@ -1,0 +1,1232 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YGR Function Hall - Celebrate Your Precious Moments</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    'playfair': ['Playfair Display', 'serif'],
+                    'poppins': ['Poppins', 'sans-serif'],
+                },
+                colors: {
+                    'gold': {
+                        400: '#F7E98E',
+                        500: '#D4AF37',
+                        600: '#B8941F',
+                    },
+                    'maroon': {
+                        500: '#A0152E',
+                        600: '#800020',
+                        700: '#5D0117',
+                    }
+                }
+            }
+        }
+    };
+    </script>
+    
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.9) 0%, rgba(128, 0, 32, 0.8) 100%);
+        }
+        
+        .section-divider {
+            background: linear-gradient(90deg, transparent 0%, #D4AF37 50%, transparent 100%);
+            height: 2px;
+        }
+        
+        .gallery-item {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .testimonial-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+    </style>
+</head>
+
+<body class="font-poppins text-gray-800 bg-gray-50">
+    <!-- @COMPONENT: Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-playfair font-bold text-maroon-600">YGR Function Hall</h1>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#home" class="text-gray-900 hover:text-gold-500 px-3 py-2 text-sm font-medium transition-colors">Home</a>
+                        <a href="#about" class="text-gray-700 hover:text-gold-500 px-3 py-2 text-sm font-medium transition-colors">About</a>
+                        <a href="#facilities" class="text-gray-700 hover:text-gold-500 px-3 py-2 text-sm font-medium transition-colors">Facilities</a>
+                        <a href="#gallery" class="text-gray-700 hover:text-gold-500 px-3 py-2 text-sm font-medium transition-colors">Gallery</a>
+                        <a href="#events" class="text-gray-700 hover:text-gold-500 px-3 py-2 text-sm font-medium transition-colors">Events</a>
+                        <a href="#pricing" class="text-gray-700 hover:text-gold-500 px-3 py-2 text-sm font-medium transition-colors">Pricing</a>
+                        <a href="#contact" class="text-gray-700 hover:text-gold-500 px-3 py-2 text-sm font-medium transition-colors">Contact</a>
+                        <button class="bg-gold-500 hover:bg-gold-600 text-white px-6 py-2 rounded-lg font-medium transition-colors" data-event="click:openBookingModal">Book Now</button>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gray-700 hover:text-gold-500">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 text-gray-900 hover:text-gold-500">Home</a>
+                <a href="#about" class="block px-3 py-2 text-gray-700 hover:text-gold-500">About</a>
+                <a href="#facilities" class="block px-3 py-2 text-gray-700 hover:text-gold-500">Facilities</a>
+                <a href="#gallery" class="block px-3 py-2 text-gray-700 hover:text-gold-500">Gallery</a>
+                <a href="#events" class="block px-3 py-2 text-gray-700 hover:text-gold-500">Events</a>
+                <a href="#pricing" class="block px-3 py-2 text-gray-700 hover:text-gold-500">Pricing</a>
+                <a href="#contact" class="block px-3 py-2 text-gray-700 hover:text-gold-500">Contact</a>
+                <button class="w-full text-left bg-gold-500 hover:bg-gold-600 text-white px-3 py-2 rounded-lg font-medium transition-colors mt-2" data-event="click:openBookingModal">Book Now</button>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- @COMPONENT: Hero Section -->
+    <section id="home" class="relative h-screen">
+        <!-- Luxury function hall interior with chandelier and elegant setup -->
+        <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080');">
+        </div>
+        <div class="absolute inset-0 hero-gradient"></div>
+        
+        <div class="relative h-full flex items-center justify-center text-center px-4">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-5xl md:text-7xl font-playfair font-bold text-white mb-6 leading-tight">
+                    Celebrate Your<br>
+                    <span class="text-gold-400">Precious Moments</span><br>
+                    at YGR
+                </h1>
+                <p class="text-xl md:text-2xl text-white mb-8 font-light">Where elegance meets perfection for your special occasions</p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="bg-gold-500 hover:bg-gold-600 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all transform hover:scale-105" data-event="click:openBookingModal">
+                        <i class="fas fa-calendar-check mr-2"></i>Book Now
+                    </button>
+                    <button class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-maroon-600 px-8 py-4 rounded-lg text-lg font-semibold transition-all" data-event="click:checkAvailability">
+                        <i class="fas fa-search mr-2"></i>Check Availability
+                    </button>
+                    <a href="#contact" class="bg-maroon-500 hover:bg-maroon-600 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-all">
+                        <i class="fas fa-phone mr-2"></i>Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Hero Section -->
+
+    <!-- @COMPONENT: Highlights Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-playfair font-bold text-maroon-600 mb-4">Why Choose YGR Function Hall</h2>
+                <div class="section-divider w-24 mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Experience unmatched elegance and world-class facilities for your most cherished celebrations</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center p-6 rounded-lg hover:shadow-lg transition-shadow">
+                    <div class="bg-gold-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-users text-gold-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-maroon-600 mb-2">500+ Capacity</h3>
+                    <p class="text-gray-600">Spacious hall accommodating large gatherings with comfort</p>
+                </div>
+                
+                <div class="text-center p-6 rounded-lg hover:shadow-lg transition-shadow">
+                    <div class="bg-gold-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-map-marker-alt text-gold-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-maroon-600 mb-2">Prime Location</h3>
+                    <p class="text-gray-600">Easily accessible with ample parking facilities</p>
+                </div>
+                
+                <div class="text-center p-6 rounded-lg hover:shadow-lg transition-shadow">
+                    <div class="bg-gold-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-snowflake text-gold-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-maroon-600 mb-2">Climate Controlled</h3>
+                    <p class="text-gray-600">Full air conditioning and premium lighting systems</p>
+                </div>
+                
+                <div class="text-center p-6 rounded-lg hover:shadow-lg transition-shadow">
+                    <div class="bg-gold-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-concierge-bell text-gold-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-maroon-600 mb-2">Full Service</h3>
+                    <p class="text-gray-600">Complete catering and decoration support available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Highlights Section -->
+
+    <!-- @COMPONENT: About Us Section -->
+    <section id="about" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-playfair font-bold text-maroon-600 mb-6">About YGR Function Hall</h2>
+                    <div class="section-divider w-24 mb-6"></div>
+                    
+                    <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                        For over a decade, YGR Function Hall has been the premier destination for life's most precious celebrations. 
+                        We understand that every event tells a story, and we're here to provide the perfect backdrop for yours.
+                    </p>
+                    
+                    <p class="text-lg text-gray-700 mb-6 leading-relaxed">
+                        Our mission is simple: to create unforgettable experiences through impeccable service, stunning venues, 
+                        and attention to every detail that matters to you.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-gold-500 font-playfair">1000+</div>
+                            <div class="text-gray-600">Successful Events</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-gold-500 font-playfair">10+</div>
+                            <div class="text-gray-600">Years Experience</div>
+                        </div>
+                    </div>
+                    
+                    <button class="bg-maroon-500 hover:bg-maroon-600 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                        Learn More About Us
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Elegant wedding reception hall with round tables and centerpieces -->
+                    <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Elegant wedding reception setup" class="rounded-lg shadow-lg w-full h-48 object-cover">
+                    
+                    <!-- Luxurious function hall interior with modern lighting -->
+                    <img src="https://images.unsplash.com/photo-1478146896981-b80fe463b330?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Modern function hall interior" class="rounded-lg shadow-lg w-full h-48 object-cover mt-8">
+                    
+                    <!-- Beautiful dining setup with elegant table arrangements -->
+                    <img src="https://images.unsplash.com/photo-1555244162-803834f70033?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Elegant dining arrangement" class="rounded-lg shadow-lg w-full h-48 object-cover -mt-8">
+                    
+                    <!-- Corporate event setup with professional staging -->
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Corporate event venue setup" class="rounded-lg shadow-lg w-full h-48 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: About Us Section -->
+
+    <!-- @COMPONENT: Facilities Section -->
+    <section id="facilities" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-playfair font-bold text-maroon-600 mb-4">World-Class Facilities</h2>
+                <div class="section-divider w-24 mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Every detail designed for your comfort and convenience</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="bg-gold-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-building text-gold-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-maroon-600 mb-4">Spacious Hall</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>500+ guest capacity</li>
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>25,000 sq ft area</li>
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>High ceilings</li>
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>Flexible seating arrangements</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="bg-gold-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-utensils text-gold-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-maroon-600 mb-4">Dining Excellence</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>Multi-cuisine catering</li>
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>In-house kitchen</li>
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>Custom menu options</li>
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>Professional service staff</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="bg-gold-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-car text-gold-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-maroon-600 mb-4">Parking & Access</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>200+ parking spaces</li>
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>Valet parking available</li>
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>Easy highway access</li>
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>Security monitoring</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="bg-gold-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-thermometer-half text-gold-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-maroon-600 mb-4">Climate Control</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>Central air conditioning</li>
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>Premium ventilation</li>
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>Temperature zones</li>
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>Energy efficient systems</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="bg-gold-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-microphone text-gold-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-maroon-600 mb-4">Audio/Visual</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>Professional sound system</li>
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>LED lighting setup</li>
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>Projection screens</li>
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>Wireless microphones</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-50 p-8 rounded-xl hover:shadow-lg transition-shadow">
+                    <div class="bg-gold-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-palette text-gold-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-maroon-600 mb-4">Decoration Support</h3>
+                    <ul class="text-gray-600 space-y-2">
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>Professional decorators</li>
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>Theme-based setups</li>
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>Floral arrangements</li>
+                        <li><i class="fas fa-check text-gold-500 mr-2"></i>Custom backdrops</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Facilities Section -->
+
+    <!-- @COMPONENT: Gallery Section -->
+    <section id="gallery" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-playfair font-bold text-maroon-600 mb-4">Our Gallery</h2>
+                <div class="section-divider w-24 mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Witness the magic of celebrations that came to life at YGR Function Hall</p>
+            </div>
+            
+            <!-- Gallery Filter Tabs -->
+            <div class="flex flex-wrap justify-center mb-8 space-x-2 space-y-2 sm:space-y-0">
+                <button class="gallery-filter active bg-gold-500 text-white px-6 py-2 rounded-lg font-medium" data-filter="all">All</button>
+                <button class="gallery-filter bg-white text-gray-700 hover:bg-gold-500 hover:text-white px-6 py-2 rounded-lg font-medium transition-colors" data-filter="weddings">Weddings</button>
+                <button class="gallery-filter bg-white text-gray-700 hover:bg-gold-500 hover:text-white px-6 py-2 rounded-lg font-medium transition-colors" data-filter="corporate">Corporate</button>
+                <button class="gallery-filter bg-white text-gray-700 hover:bg-gold-500 hover:text-white px-6 py-2 rounded-lg font-medium transition-colors" data-filter="celebrations">Celebrations</button>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Elegant wedding ceremony setup with altar and aisle decorations -->
+                <div class="gallery-item cursor-pointer" data-category="weddings">
+                    <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Wedding ceremony setup" class="w-full h-64 object-cover rounded-lg shadow-lg">
+                    <div class="mt-3">
+                        <h3 class="font-semibold text-maroon-600">Elegant Wedding Ceremony</h3>
+                        <p class="text-gray-600 text-sm">Beautiful altar setup with floral arrangements</p>
+                    </div>
+                </div>
+                
+                <!-- Luxurious wedding reception with chandelier and round tables -->
+                <div class="gallery-item cursor-pointer" data-category="weddings">
+                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Wedding reception hall" class="w-full h-64 object-cover rounded-lg shadow-lg">
+                    <div class="mt-3">
+                        <h3 class="font-semibold text-maroon-600">Grand Reception Hall</h3>
+                        <p class="text-gray-600 text-sm">Spectacular chandelier lighting and premium setup</p>
+                    </div>
+                </div>
+                
+                <!-- Professional corporate event with stage and projection screens -->
+                <div class="gallery-item cursor-pointer" data-category="corporate">
+                    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Corporate event setup" class="w-full h-64 object-cover rounded-lg shadow-lg">
+                    <div class="mt-3">
+                        <h3 class="font-semibold text-maroon-600">Corporate Conference</h3>
+                        <p class="text-gray-600 text-sm">Professional staging with AV equipment</p>
+                    </div>
+                </div>
+                
+                <!-- Birthday celebration with colorful decorations and party setup -->
+                <div class="gallery-item cursor-pointer" data-category="celebrations">
+                    <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Birthday celebration" class="w-full h-64 object-cover rounded-lg shadow-lg">
+                    <div class="mt-3">
+                        <h3 class="font-semibold text-maroon-600">Birthday Celebration</h3>
+                        <p class="text-gray-600 text-sm">Vibrant decorations and party atmosphere</p>
+                    </div>
+                </div>
+                
+                <!-- Elegant dining setup with formal table arrangements -->
+                <div class="gallery-item cursor-pointer" data-category="weddings">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Formal dining setup" class="w-full h-64 object-cover rounded-lg shadow-lg">
+                    <div class="mt-3">
+                        <h3 class="font-semibold text-maroon-600">Fine Dining Experience</h3>
+                        <p class="text-gray-600 text-sm">Exquisite table settings and ambiance</p>
+                    </div>
+                </div>
+                
+                <!-- Corporate networking event with cocktail setup -->
+                <div class="gallery-item cursor-pointer" data-category="corporate">
+                    <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Corporate networking event" class="w-full h-64 object-cover rounded-lg shadow-lg">
+                    <div class="mt-3">
+                        <h3 class="font-semibold text-maroon-600">Business Networking</h3>
+                        <p class="text-gray-600 text-sm">Professional cocktail and networking setup</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="bg-maroon-500 hover:bg-maroon-600 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                    View Complete Gallery
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Gallery Section -->
+
+    <!-- @COMPONENT: Events Section -->
+    <section id="events" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-playfair font-bold text-maroon-600 mb-4">Events We Host</h2>
+                <div class="section-divider w-24 mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">From intimate gatherings to grand celebrations, we make every occasion memorable</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-gold-50 to-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="text-center mb-6">
+                        <div class="bg-gold-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-heart text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-playfair font-bold text-maroon-600">Weddings</h3>
+                    </div>
+                    <ul class="space-y-3 text-gray-700">
+                        <li><i class="fas fa-check text-gold-500 mr-3"></i>Traditional ceremonies</li>
+                        <li><i class="fas fa-check text-gold-500 mr-3"></i>Reception celebrations</li>
+                        <li><i class="fas fa-check text-gold-500 mr-3"></i>Pre-wedding functions</li>
+                        <li><i class="fas fa-check text-gold-500 mr-3"></i>Destination wedding support</li>
+                    </ul>
+                    <div class="mt-6 text-center">
+                        <button class="text-gold-600 hover:text-gold-700 font-semibold">Learn More →</button>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-maroon-50 to-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="text-center mb-6">
+                        <div class="bg-maroon-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-briefcase text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-playfair font-bold text-maroon-600">Corporate Events</h3>
+                    </div>
+                    <ul class="space-y-3 text-gray-700">
+                        <li><i class="fas fa-check text-maroon-500 mr-3"></i>Business conferences</li>
+                        <li><i class="fas fa-check text-maroon-500 mr-3"></i>Product launches</li>
+                        <li><i class="fas fa-check text-maroon-500 mr-3"></i>Annual meetings</li>
+                        <li><i class="fas fa-check text-maroon-500 mr-3"></i>Team building events</li>
+                    </ul>
+                    <div class="mt-6 text-center">
+                        <button class="text-maroon-600 hover:text-maroon-700 font-semibold">Learn More →</button>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-gold-50 to-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="text-center mb-6">
+                        <div class="bg-gold-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-birthday-cake text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-playfair font-bold text-maroon-600">Birthday Parties</h3>
+                    </div>
+                    <ul class="space-y-3 text-gray-700">
+                        <li><i class="fas fa-check text-gold-500 mr-3"></i>Kids birthday parties</li>
+                        <li><i class="fas fa-check text-gold-500 mr-3"></i>Milestone celebrations</li>
+                        <li><i class="fas fa-check text-gold-500 mr-3"></i>Themed decorations</li>
+                        <li><i class="fas fa-check text-gold-500 mr-3"></i>Entertainment arrangements</li>
+                    </ul>
+                    <div class="mt-6 text-center">
+                        <button class="text-gold-600 hover:text-gold-700 font-semibold">Learn More →</button>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-maroon-50 to-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="text-center mb-6">
+                        <div class="bg-maroon-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-ring text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-playfair font-bold text-maroon-600">Engagements</h3>
+                    </div>
+                    <ul class="space-y-3 text-gray-700">
+                        <li><i class="fas fa-check text-maroon-500 mr-3"></i>Romantic settings</li>
+                        <li><i class="fas fa-check text-maroon-500 mr-3"></i>Photography support</li>
+                        <li><i class="fas fa-check text-maroon-500 mr-3"></i>Floral arrangements</li>
+                        <li><i class="fas fa-check text-maroon-500 mr-3"></i>Intimate dining options</li>
+                    </ul>
+                    <div class="mt-6 text-center">
+                        <button class="text-maroon-600 hover:text-maroon-700 font-semibold">Learn More →</button>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-gold-50 to-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="text-center mb-6">
+                        <div class="bg-gold-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-graduation-cap text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-playfair font-bold text-maroon-600">Receptions</h3>
+                    </div>
+                    <ul class="space-y-3 text-gray-700">
+                        <li><i class="fas fa-check text-gold-500 mr-3"></i>Graduation ceremonies</li>
+                        <li><i class="fas fa-check text-gold-500 mr-3"></i>Award functions</li>
+                        <li><i class="fas fa-check text-gold-500 mr-3"></i>Welcome receptions</li>
+                        <li><i class="fas fa-check text-gold-500 mr-3"></i>Farewell parties</li>
+                    </ul>
+                    <div class="mt-6 text-center">
+                        <button class="text-gold-600 hover:text-gold-700 font-semibold">Learn More →</button>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-maroon-50 to-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="text-center mb-6">
+                        <div class="bg-maroon-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-masks-theater text-white text-2xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-playfair font-bold text-maroon-600">Cultural Programs</h3>
+                    </div>
+                    <ul class="space-y-3 text-gray-700">
+                        <li><i class="fas fa-check text-maroon-500 mr-3"></i>Traditional festivals</li>
+                        <li><i class="fas fa-check text-maroon-500 mr-3"></i>Cultural performances</li>
+                        <li><i class="fas fa-check text-maroon-500 mr-3"></i>Community gatherings</li>
+                        <li><i class="fas fa-check text-maroon-500 mr-3"></i>Religious ceremonies</li>
+                    </ul>
+                    <div class="mt-6 text-center">
+                        <button class="text-maroon-600 hover:text-maroon-700 font-semibold">Learn More →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Events Section -->
+
+    <!-- @COMPONENT: Pricing Section -->
+    <section id="pricing" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-playfair font-bold text-maroon-600 mb-4">Pricing & Packages</h2>
+                <div class="section-divider w-24 mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Flexible packages designed to fit your budget and requirements</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Basic Package -->
+                <div class="bg-white rounded-xl shadow-lg p-8 border-2 border-gray-200 hover:border-gold-300 transition-colors">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-playfair font-bold text-maroon-600 mb-2">Half Day</h3>
+                        <div class="text-4xl font-bold text-gold-500 mb-1">₹25,000</div>
+                        <div class="text-gray-600">4 hours duration</div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold-500 mr-3"></i>
+                            <span>Hall rental (4 hours)</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold-500 mr-3"></i>
+                            <span>Basic lighting setup</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold-500 mr-3"></i>
+                            <span>Sound system</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold-500 mr-3"></i>
+                            <span>Air conditioning</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold-500 mr-3"></i>
+                            <span>Basic furniture</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold-500 mr-3"></i>
+                            <span>Parking facilities</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-gray-200 hover:bg-gold-500 hover:text-white text-gray-700 py-3 rounded-lg font-semibold transition-all" data-event="click:selectPackage" data-package="half-day">
+                        Select Package
+                    </button>
+                </div>
+                
+                <!-- Premium Package -->
+                <div class="bg-white rounded-xl shadow-xl p-8 border-2 border-gold-400 relative transform scale-105">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-gold-500 text-white px-6 py-2 rounded-full text-sm font-semibold">Most Popular</span>
+                    </div>
+                    
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-playfair font-bold text-maroon-600 mb-2">Full Day</h3>
+                        <div class="text-4xl font-bold text-gold-500 mb-1">₹45,000</div>
+                        <div class="text-gray-600">8 hours duration</div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold-500 mr-3"></i>
+                            <span>Hall rental (8 hours)</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold-500 mr-3"></i>
+                            <span>Premium lighting & decor</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold-500 mr-3"></i>
+                            <span>Advanced sound system</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold-500 mr-3"></i>
+                            <span>Stage setup</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold-500 mr-3"></i>
+                            <span>Basic catering package</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold-500 mr-3"></i>
+                            <span>Dedicated event coordinator</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-gold-500 mr-3"></i>
+                            <span>Photography area</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-gold-500 hover:bg-gold-600 text-white py-3 rounded-lg font-semibold transition-colors" data-event="click:selectPackage" data-package="full-day">
+                        Select Package
+                    </button>
+                </div>
+                
+                <!-- Luxury Package -->
+                <div class="bg-white rounded-xl shadow-lg p-8 border-2 border-gray-200 hover:border-maroon-300 transition-colors">
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-playfair font-bold text-maroon-600 mb-2">Premium</h3>
+                        <div class="text-4xl font-bold text-maroon-500 mb-1">₹75,000</div>
+                        <div class="text-gray-600">Full day + extras</div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-maroon-500 mr-3"></i>
+                            <span>Extended hall access</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-maroon-500 mr-3"></i>
+                            <span>Luxury decor & lighting</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-maroon-500 mr-3"></i>
+                            <span>Professional DJ setup</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-maroon-500 mr-3"></i>
+                            <span>Premium catering menu</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-maroon-500 mr-3"></i>
+                            <span>Valet parking service</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-maroon-500 mr-3"></i>
+                            <span>Bridal room access</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-maroon-500 mr-3"></i>
+                            <span>Live streaming setup</span>
+                        </li>
+                    </ul>
+                    
+                    <button class="w-full bg-gray-200 hover:bg-maroon-500 hover:text-white text-gray-700 py-3 rounded-lg font-semibold transition-all" data-event="click:selectPackage" data-package="premium">
+                        Select Package
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Add-ons Section -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-playfair font-bold text-maroon-600 text-center mb-8">Optional Add-ons</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow text-center">
+                        <i class="fas fa-palette text-gold-500 text-2xl mb-3"></i>
+                        <h4 class="font-semibold text-maroon-600 mb-2">Custom Decoration</h4>
+                        <p class="text-gray-600 text-sm mb-3">Theme-based decor setup</p>
+                        <div class="text-lg font-bold text-gold-500">₹15,000</div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow text-center">
+                        <i class="fas fa-camera text-gold-500 text-2xl mb-3"></i>
+                        <h4 class="font-semibold text-maroon-600 mb-2">Photography</h4>
+                        <p class="text-gray-600 text-sm mb-3">Professional photo & video</p>
+                        <div class="text-lg font-bold text-gold-500">₹25,000</div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow text-center">
+                        <i class="fas fa-music text-gold-500 text-2xl mb-3"></i>
+                        <h4 class="font-semibold text-maroon-600 mb-2">Live Entertainment</h4>
+                        <p class="text-gray-600 text-sm mb-3">Musicians & performers</p>
+                        <div class="text-lg font-bold text-gold-500">₹20,000</div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow text-center">
+                        <i class="fas fa-car text-gold-500 text-2xl mb-3"></i>
+                        <h4 class="font-semibold text-maroon-600 mb-2">Transportation</h4>
+                        <p class="text-gray-600 text-sm mb-3">Guest pickup service</p>
+                        <div class="text-lg font-bold text-gold-500">₹10,000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Pricing Section -->
+
+    <!-- @COMPONENT: Testimonials Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-playfair font-bold text-maroon-600 mb-4">What Our Clients Say</h2>
+                <div class="section-divider w-24 mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Real experiences from real celebrations</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="testimonial-card p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-gold-500">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"YGR Function Hall made our wedding day absolutely perfect! The staff was incredibly professional, and the venue looked stunning. Our guests are still talking about how beautiful everything was."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-gold-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-maroon-600" data-mock="true">Priya & Rohit</h4>
+                            <p class="text-gray-600 text-sm">Wedding Celebration</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-gold-500">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"We hosted our annual corporate event at YGR and were thoroughly impressed. The AV equipment was top-notch, and the catering exceeded our expectations. Highly recommend!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-gold-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-maroon-600" data-mock="true">Rajesh Kumar</h4>
+                            <p class="text-gray-600 text-sm">Corporate Event</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-gold-500">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"From the moment we walked in, we knew this was the perfect venue for our daughter's engagement. The ambiance was magical, and the team handled every detail flawlessly."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-gold-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-maroon-600" data-mock="true">Sunita Sharma</h4>
+                            <p class="text-gray-600 text-sm">Engagement Ceremony</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-gold-500">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"The 25th anniversary celebration at YGR was beyond our expectations. The hall was beautifully decorated, and the food was exceptional. Thank you for making it memorable!"</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-gold-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-maroon-600" data-mock="true">Anil & Kavita Patel</h4>
+                            <p class="text-gray-600 text-sm">Anniversary Celebration</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-gold-500">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"YGR Function Hall provided the perfect setting for our product launch. The professional setup and excellent service helped make our event a huge success."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-gold-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-maroon-600" data-mock="true">Meera Tech Solutions</h4>
+                            <p class="text-gray-600 text-sm">Product Launch</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card p-8 rounded-xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-gold-500">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"Our son's birthday party was a huge hit! The kids loved the space, and the parents were impressed with the arrangements. YGR made it stress-free for us."</p>
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-gold-100 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-gold-600"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-maroon-600" data-mock="true">The Mehta Family</h4>
+                            <p class="text-gray-600 text-sm">Birthday Celebration</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Testimonials Section -->
+
+    <!-- @COMPONENT: Contact Section -->
+    <section id="contact" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-playfair font-bold text-maroon-600 mb-4">Contact Us</h2>
+                <div class="section-divider w-24 mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Ready to book your event? Get in touch with us today!</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Information -->
+                <div>
+                    <h3 class="text-2xl font-playfair font-bold text-maroon-600 mb-6">Get In Touch</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-gold-100 w-12 h-12 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-map-marker-alt text-gold-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-maroon-600 mb-1">Address</h4>
+                                <p class="text-gray-700" data-mock="true">123 Grand Avenue, Central Business District<br>City Name, State 560001</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-gold-100 w-12 h-12 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-phone text-gold-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-maroon-600 mb-1">Phone</h4>
+                                <p class="text-gray-700" data-mock="true">+91 98765 43210</p>
+                                <p class="text-gray-700" data-mock="true">+91 87654 32109</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-gold-100 w-12 h-12 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-envelope text-gold-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-maroon-600 mb-1">Email</h4>
+                                <p class="text-gray-700" data-mock="true">bookings@ygrfunctionhall.com</p>
+                                <p class="text-gray-700" data-mock="true">info@ygrfunctionhall.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-gold-100 w-12 h-12 rounded-full flex items-center justify-center mr-4 mt-1">
+                                <i class="fas fa-clock text-gold-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-maroon-600 mb-1">Working Hours</h4>
+                                <p class="text-gray-700">Monday - Sunday: 9:00 AM - 8:00 PM</p>
+                                <p class="text-gray-600 text-sm">Available for site visits by appointment</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Media Links -->
+                    <div class="mt-8">
+                        <h4 class="font-semibold text-maroon-600 mb-4">Follow Us</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="bg-gold-500 hover:bg-gold-600 text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="bg-gold-500 hover:bg-gold-600 text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="bg-gold-500 hover:bg-gold-600 text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                            <a href="#" class="bg-gold-500 hover:bg-gold-600 text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Booking Form -->
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-playfair font-bold text-maroon-600 mb-6">Book Your Event</h3>
+                    
+                    <form class="space-y-6" data-implementation="TODO: Implement form validation and submission">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name *</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-transparent" placeholder="Enter your full name" data-bind="form.fullName">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Phone Number *</label>
+                                <input type="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-transparent" placeholder="Enter phone number" data-bind="form.phone">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address *</label>
+                            <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-transparent" placeholder="Enter email address" data-bind="form.email">
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Event Date *</label>
+                                <input type="date" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-transparent" data-bind="form.eventDate">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Event Type *</label>
+                                <select required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-transparent" data-bind="form.eventType">
+                                    <option value="">Select event type</option>
+                                    <option value="wedding">Wedding</option>
+                                    <option value="reception">Reception</option>
+                                    <option value="engagement">Engagement</option>
+                                    <option value="birthday">Birthday Party</option>
+                                    <option value="corporate">Corporate Event</option>
+                                    <option value="cultural">Cultural Program</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Guest Count *</label>
+                                <input type="number" required min="1" max="500" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-transparent" placeholder="Number of guests" data-bind="form.guestCount">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Duration</label>
+                                <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-transparent" data-bind="form.duration">
+                                    <option value="">Select duration</option>
+                                    <option value="half-day">Half Day (4 hours)</option>
+                                    <option value="full-day">Full Day (8 hours)</option>
+                                    <option value="premium">Premium Package</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Special Requirements</label>
+                            <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gold-500 focus:border-transparent" placeholder="Tell us about any special requirements or preferences..." data-bind="form.requirements"></textarea>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="terms" class="mr-2 h-4 w-4 text-gold-500 focus:ring-gold-500 border-gray-300 rounded" data-bind="form.agreeTerms">
+                            <label for="terms" class="text-sm text-gray-700">I agree to the <a href="#" class="text-gold-600 hover:text-gold-700">terms and conditions</a></label>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gold-500 hover:bg-gold-600 text-white py-3 rounded-lg font-semibold transition-colors" data-event="click:submitBookingForm">
+                            Submit Booking Request
+                        </button>
+                    </form>
+                    
+                    <div class="mt-6 text-center">
+                        <p class="text-gray-600 text-sm mb-4">Or reach us directly:</p>
+                        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                            <a href="https://wa.me/919876543210" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors flex items-center justify-center">
+                                <i class="fab fa-whatsapp mr-2"></i>WhatsApp
+                            </a>
+                            <a href="tel:+919876543210" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors flex items-center justify-center">
+                                <i class="fas fa-phone mr-2"></i>Call Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Google Maps Integration -->
+            <div class="mt-12">
+                <h3 class="text-2xl font-playfair font-bold text-maroon-600 mb-6 text-center">Find Us</h3>
+                <div class="bg-gray-300 h-96 rounded-xl flex items-center justify-center">
+                    <!-- @FUNCTIONALITY: Integrate Google Maps API here with actual location coordinates -->
+                    <div class="text-center" data-implementation="TODO: Integrate Google Maps API">
+                        <i class="fas fa-map-marked-alt text-4xl text-gray-500 mb-4"></i>
+                        <p class="text-gray-600">Google Maps Integration</p>
+                        <p class="text-gray-500 text-sm">Interactive map showing YGR Function Hall location</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Contact Section -->
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="bg-maroon-700 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-playfair font-bold mb-4">YGR Function Hall</h3>
+                    <p class="text-gray-300 mb-4">Creating unforgettable moments for your special occasions with elegance and perfection.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gold-400 hover:text-gold-300 transition-colors">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gold-400 hover:text-gold-300 transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gold-400 hover:text-gold-300 transition-colors">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gold-400 hover:text-gold-300 transition-colors">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-300 hover:text-gold-400 transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-gray-300 hover:text-gold-400 transition-colors">About Us</a></li>
+                        <li><a href="#facilities" class="text-gray-300 hover:text-gold-400 transition-colors">Facilities</a></li>
+                        <li><a href="#gallery" class="text-gray-300 hover:text-gold-400 transition-colors">Gallery</a></li>
+                        <li><a href="#pricing" class="text-gray-300 hover:text-gold-400 transition-colors">Pricing</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-gold-400 transition-colors">Wedding Planning</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-gold-400 transition-colors">Corporate Events</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-gold-400 transition-colors">Catering Services</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-gold-400 transition-colors">Decoration</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-gold-400 transition-colors">Photography</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <p><i class="fas fa-map-marker-alt mr-2"></i><span data-mock="true">123 Grand Avenue, City</span></p>
+                        <p><i class="fas fa-phone mr-2"></i><span data-mock="true">+91 98765 43210</span></p>
+                        <p><i class="fas fa-envelope mr-2"></i><span data-mock="true">info@ygrfunctionhall.com</span></p>
+                        <p><i class="fas fa-clock mr-2"></i>9 AM - 8 PM Daily</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-maroon-600 mt-8 pt-8 text-center">
+                <p class="text-gray-300">&copy; 2024 YGR Function Hall. All rights reserved. | <a href="#" class="text-gold-400 hover:text-gold-300">Privacy Policy</a> | <a href="#" class="text-gold-400 hover:text-gold-300">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919876543210" class="floating-whatsapp bg-green-500 hover:bg-green-600 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg transition-all">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- JavaScript for Mobile Menu and Interactions -->
+    <script>
+    (function() {
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Close mobile menu if open
+                if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+        
+        // Gallery filter functionality
+        const filterButtons = document.querySelectorAll('.gallery-filter');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const filter = this.getAttribute('data-filter');
+                
+                // Update active button
+                filterButtons.forEach(btn => {
+                    btn.classList.remove('active', 'bg-gold-500', 'text-white');
+                    btn.classList.add('bg-white', 'text-gray-700');
+                });
+                this.classList.add('active', 'bg-gold-500', 'text-white');
+                this.classList.remove('bg-white', 'text-gray-700');
+                
+                // Filter gallery items
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Form validation and placeholder interactions
+        const bookingForm = document.querySelector('form');
+        if (bookingForm) {
+            bookingForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // TODO: Implement actual form submission logic
+                alert('Thank you for your booking request! We will contact you shortly.');
+            });
+        }
+        
+        // Package selection handlers
+        document.querySelectorAll('[data-event="click:selectPackage"]').forEach(button => {
+            button.addEventListener('click', function() {
+                const packageType = this.getAttribute('data-package');
+                // TODO: Implement package selection logic
+                console.log('Selected package:', packageType);
+            });
+        });
+        
+        // Booking modal placeholder
+        document.querySelectorAll('[data-event="click:openBookingModal"]').forEach(button => {
+            button.addEventListener('click', function() {
+                // TODO: Implement booking modal
+                document.querySelector('#contact').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Check availability placeholder
+        document.querySelectorAll('[data-event="click:checkAvailability"]').forEach(button => {
+            button.addEventListener('click', function() {
+                // TODO: Implement availability checker
+                document.querySelector('#contact').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+    })();
+    </script>
+</body>
+</html>
